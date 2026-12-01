@@ -544,14 +544,15 @@ public abstract class Block extends Position implements Metadatable, Cloneable, 
     }
 
     //http://minecraft.gamepedia.com/Breaking
-    private static double breakTime0(double blockHardness, boolean correctTool, boolean canHarvestWithHand,
-                                     int blockId, int toolType, int toolTier, int efficiencyLoreLevel, int hasteEffectLevel,
-                                     boolean insideOfWaterWithoutAquaAffinity, boolean outOfWaterButNotOnGround) {
+    static double breakTime0(double blockHardness, boolean correctTool, boolean canHarvestWithHand,
+                             int blockId, int toolType, int toolTier, int efficiencyLoreLevel, int hasteEffectLevel,
+                             int miningFatigueLevel, boolean insideOfWaterWithoutAquaAffinity, boolean outOfWaterButNotOnGround) {
         double baseTime = ((correctTool || canHarvestWithHand) ? 1.5 : 5.0) * blockHardness;
         double speed = 1.0 / baseTime;
         if (correctTool) speed *= toolBreakTimeBonus0(toolType, toolTier, blockId);
         speed += correctTool ? speedBonusByEfficiencyLore0(efficiencyLoreLevel) : 0;
         speed *= speedRateByHasteLore0(hasteEffectLevel);
+        if (miningFatigueLevel > 0) speed *= Math.pow(0.21, miningFatigueLevel);
         if (insideOfWaterWithoutAquaAffinity) speed *= 0.2;
         if (outOfWaterButNotOnGround) speed *= 0.2;
         return 1.0 / speed;
@@ -576,12 +577,15 @@ public abstract class Block extends Position implements Metadatable, Cloneable, 
                 .map(Enchantment::getLevel).orElse(0);
         int hasteEffectLevel = Optional.ofNullable(player.getEffect(Effect.HASTE))
                 .map(Effect::getAmplifier).orElse(0);
+        Effect miningFatigue = player.getEffect(Effect.MINING_FATIGUE);
+        int miningFatigueLevel = miningFatigue == null ? 0 : miningFatigue.getAmplifier() + 1;
         boolean insideOfWaterWithoutAquaAffinity = player.isInsideOfWater() &&
                 Optional.ofNullable(player.getInventory().getHelmet().getEnchantment(Enchantment.ID_WATER_WORKER))
                         .map(Enchantment::getLevel).map(l -> l >= 1).orElse(false);
         boolean outOfWaterButNotOnGround = !player.isOnGround() && !player.getAdventureSettings().get(AdventureSettings.Type.FLYING) && !player.isInsideOfWater();
         return breakTime0(blockHardness, correctTool, canHarvestWithHand, blockId, itemToolType, itemTier,
-                efficiencyLoreLevel, hasteEffectLevel, insideOfWaterWithoutAquaAffinity, outOfWaterButNotOnGround);
+                efficiencyLoreLevel, hasteEffectLevel, miningFatigueLevel,
+                insideOfWaterWithoutAquaAffinity, outOfWaterButNotOnGround);
     }
 
     /**
