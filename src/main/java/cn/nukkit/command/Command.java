@@ -193,7 +193,10 @@ public abstract class Command {
     }
 
     public boolean unregister(CommandMap commandMap) {
-        if (this.allowChangesFrom(commandMap)) {
+        if (commandMap == this.commandMap && this.allowChangesFrom(commandMap)) {
+            if (commandMap instanceof SimpleCommandMap simpleCommandMap) {
+                simpleCommandMap.removeMappings(this);
+            }
             this.commandMap = null;
             this.activeAliases = this.aliases;
             this.label = this.nextLabel;
@@ -203,7 +206,7 @@ public abstract class Command {
     }
 
     public boolean allowChangesFrom(CommandMap commandMap) {
-        return commandMap != null && !commandMap.equals(this.commandMap);
+        return commandMap != null && (this.commandMap == null || this.commandMap == commandMap);
     }
 
     public boolean isRegistered() {

@@ -87,6 +87,9 @@ public class SimpleCommandMap implements CommandMap {
 
     @Override
     public boolean register(String fallbackPrefix, Command command, String label) {
+        if (!command.allowChangesFrom(this)) {
+            return false;
+        }
         if (label == null) {
             label = command.getName();
         }
@@ -260,11 +263,16 @@ public class SimpleCommandMap implements CommandMap {
 
     @Override
     public void clearCommands() {
-        for (Command command : this.knownCommands.values()) {
+        List<Command> commands = new ArrayList<>(this.knownCommands.values());
+        this.knownCommands.clear();
+        for (Command command : commands) {
             command.unregister(this);
         }
-        this.knownCommands.clear();
         this.setDefaultCommands();
+    }
+
+    void removeMappings(Command command) {
+        this.knownCommands.values().removeIf(registered -> registered == command);
     }
 
     @Override
