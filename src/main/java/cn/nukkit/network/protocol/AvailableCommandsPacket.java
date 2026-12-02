@@ -58,25 +58,19 @@ public class AvailableCommandsPacket extends DataPacket {
     public void encode() {
         this.reset();
 
-        LinkedHashSet<String> enumValuesSet = new LinkedHashSet<>();
+        Map<String, Integer> enumValueIndexes = new LinkedHashMap<>();
         LinkedHashSet<String> postFixesSet = new LinkedHashSet<>();
         LinkedHashSet<CommandEnum> enumsSet = new LinkedHashSet<>();
 
         commands.forEach((name, data) -> {
             CommandData cmdData = data.versions.get(0);
 
-            if (cmdData.aliases != null) {
-                enumsSet.add(cmdData.aliases);
-
-                enumValuesSet.addAll(cmdData.aliases.getValues());
-            }
+            if (cmdData.aliases != null) enumsSet.add(cmdData.aliases);
 
             for (CommandOverload overload : cmdData.overloads.values()) {
                 for (CommandParameter parameter : overload.input.parameters) {
                     if (parameter.enumData != null) {
                         enumsSet.add(parameter.enumData);
-
-                        enumValuesSet.addAll(parameter.enumData.getValues());
                     }
 
                     if (parameter.postFix != null) {
@@ -86,12 +80,16 @@ public class AvailableCommandsPacket extends DataPacket {
             }
         });
 
-        List<String> enumValues = new ArrayList<>(enumValuesSet);
+        for (CommandEnum commandEnum : enumsSet) {
+            for (String value : commandEnum.getValues()) {
+                enumValueIndexes.computeIfAbsent(value, ignored -> enumValueIndexes.size());
+            }
+        }
         List<CommandEnum> enums = new ArrayList<>(enumsSet);
         List<String> postFixes = new ArrayList<>(postFixesSet);
 
-        this.putUnsignedVarInt(enumValues.size());
-        enumValues.forEach(this::putString);
+        this.putUnsignedVarInt(enumValueIndexes.size());
+        enumValueIndexes.keySet().forEach(this::putString);
 
         this.putUnsignedVarInt(0); //subCommandValues
 
@@ -106,9 +104,9 @@ public class AvailableCommandsPacket extends DataPacket {
             this.putUnsignedVarInt(values.size());
 
             for (String val : values) {
-                int i = enumValues.indexOf(val);
+                Integer i = enumValueIndexes.get(val);
 
-                if (i < 0) {
+                if (i == null) {
                     throw new IllegalStateException("Enum value '" + val + "' not found");
                 }
 

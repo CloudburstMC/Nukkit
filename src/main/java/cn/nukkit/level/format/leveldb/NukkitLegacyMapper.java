@@ -1,6 +1,7 @@
 package cn.nukkit.level.format.leveldb;
 
 import cn.nukkit.block.Block;
+import cn.nukkit.block.BlockStairs;
 import cn.nukkit.level.GlobalBlockPalette;
 import org.cloudburstmc.nbt.NbtMap;
 import org.cloudburstmc.nbt.NbtMapBuilder;
@@ -8,12 +9,13 @@ import org.cloudburstmc.nbt.NbtType;
 import org.cloudburstmc.nbt.NbtUtils;
 
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.List;
 
 public class NukkitLegacyMapper implements LegacyStateMapper {
 
     public static void registerStates(BlockStateMapping mapping) {
-        List<NbtMap> states = loadBlockPalette();
+        List<NbtMap> states = new ArrayList<>(loadBlockPalette());
         for (int i = 0; i < states.size(); i++) {
             NbtMap state = states.get(i);
             if (state.containsKey("name_hash") || state.containsKey("network_id") || state.containsKey("block_id")) {
@@ -26,6 +28,27 @@ public class NukkitLegacyMapper implements LegacyStateMapper {
             //noinspection ResultOfMethodCallIgnored
             state.hashCode(); // cache hashCode
             mapping.registerState(i, state);
+            states.set(i, state);
+        }
+
+        registerStairCornerStates(mapping, states);
+    }
+
+    /**
+     * The palette predates the minecraft:corner state of stairs, the corner variants of the stored states are
+     * registered at the runtime ids the LevelDB block palette reserved for them.
+     */
+    private static void registerStairCornerStates(BlockStateMapping mapping, List<NbtMap> states) {
+        BlockStairs.StairCorner[] corners = BlockStairs.StairCorner.values();
+        for (int[] cornerState : GlobalBlockPalette.getLeveldbStairCornerStates()) {
+            NbtMap base = states.get(cornerState[1]);
+            NbtMap blockStates = base.getCompound("states").toBuilder()
+                    .putString("minecraft:corner", corners[cornerState[2]].getName())
+                    .build();
+            NbtMap state = base.toBuilder().putCompound("states", blockStates).build();
+            //noinspection ResultOfMethodCallIgnored
+            state.hashCode(); // cache hashCode
+            mapping.registerState(cornerState[0], state);
         }
     }
 

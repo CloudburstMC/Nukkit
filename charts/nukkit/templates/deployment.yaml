@@ -38,6 +38,9 @@ spec:
             subPath: nukkit.yml
             mountPath: /var/opt/nukkit/nukkit.yml
           ports:
+            - name: tcp
+              containerPort: 19132
+              protocol: TCP
             - name: udp
               containerPort: 19132
               protocol: UDP
