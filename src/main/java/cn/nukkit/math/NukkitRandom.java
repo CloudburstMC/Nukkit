@@ -50,7 +50,7 @@ public class NukkitRandom {
     }
 
     public float nextSignedFloat() {
-        return (float) this.nextInt() / 0x7fffffff;
+        return (float) this.nextSignedDouble();
     }
 
     public double nextSignedDouble() {

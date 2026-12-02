@@ -172,7 +172,12 @@ public class PlayerFood {
     }
 
     public void updateFoodExpLevel(double use) {
-        if (!this.player.isFoodEnabled()) return;
+        if (!this.player.isFoodEnabled()) {
+            if (use > 0) {
+                this.player.queueDisabledFoodResync();
+            }
+            return;
+        }
         if (Server.getInstance().getDifficulty() == 0) return;
         if (this.player.hasEffect(Effect.SATURATION)) return;
         this.foodExpLevel += use;

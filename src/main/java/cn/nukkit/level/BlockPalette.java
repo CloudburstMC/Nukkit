@@ -64,6 +64,13 @@ public class BlockPalette {
         return runtimeId;
     }
 
+    /**
+     * @return the runtime id registered for exactly this state, or -1 without falling back to another state
+     */
+    public int getExactRuntimeId(int id, int meta) {
+        return this.legacyToRuntimeId.get(id << Block.DATA_BITS | meta);
+    }
+
     public int getRuntimeId(int legacyId) {
         int runtimeId = this.legacyToRuntimeId.get(legacyId);
         if (runtimeId == -1) {

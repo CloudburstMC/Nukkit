@@ -8,10 +8,17 @@ spec:
   type: {{ .Values.service.type }}
   ports:
     - port: {{ .Values.service.port }}
+      targetPort: tcp
+      protocol: TCP
+      name: tcp
+{{- if and (eq .Values.service.type "NodePort") .Values.service.tcpNodePort }}
+      nodePort: {{ .Values.service.tcpNodePort }}
+{{- end }}
+    - port: {{ .Values.service.port }}
       targetPort: udp
       protocol: UDP
       name: udp
-{{- if eq .Values.service.port "NodePort" }}
+{{- if and (eq .Values.service.type "NodePort") .Values.service.nodePort }}
       nodePort: {{ .Values.service.nodePort }}
 {{- end }}
   selector:

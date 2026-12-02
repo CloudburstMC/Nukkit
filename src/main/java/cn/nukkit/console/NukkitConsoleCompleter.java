@@ -18,26 +18,26 @@ public class NukkitConsoleCompleter implements Completer {
 
     @Override
     public void complete(LineReader lineReader, ParsedLine parsedLine, List<Candidate> candidates) {
+        String prefix = parsedLine.word().toLowerCase(Locale.ROOT);
         if (parsedLine.wordIndex() == 0) {
-            if (parsedLine.word().isEmpty()) {
+            if (prefix.isEmpty()) {
                 addCandidates(s -> candidates.add(new Candidate(s)));
                 return;
             }
             SortedSet<String> names = new TreeSet<>();
             addCandidates(names::add);
             for (String match : names) {
-                if (!match.toLowerCase(Locale.ROOT).startsWith(parsedLine.word())) {
+                if (!match.toLowerCase(Locale.ROOT).startsWith(prefix)) {
                     continue;
                 }
 
                 candidates.add(new Candidate(match));
             }
-        } else if (parsedLine.wordIndex() > 0 && !parsedLine.word().isEmpty()) {
-            String word = parsedLine.word();
+        } else if (parsedLine.wordIndex() > 0) {
             SortedSet<String> names = new TreeSet<>();
             Server.getInstance().getOnlinePlayers().values().forEach((p) -> names.add(p.getName()));
             for (String match : names) {
-                if (!match.toLowerCase(Locale.ROOT).startsWith(word.toLowerCase(Locale.ROOT))) {
+                if (!match.toLowerCase(Locale.ROOT).startsWith(prefix)) {
                     continue;
                 }
 
