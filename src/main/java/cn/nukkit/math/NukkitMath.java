@@ -35,7 +35,7 @@ public class NukkitMath {
     }
 
     public static int randomRange(NukkitRandom random, int start, int end) {
-        return start + (random.nextInt() % (end + 1 - start));
+        return random.nextRange(start, end);
     }
 
     public static double round(double d) {
