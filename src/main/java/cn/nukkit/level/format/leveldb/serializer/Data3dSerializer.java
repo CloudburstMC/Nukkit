@@ -23,10 +23,7 @@ public class Data3dSerializer {
                 buffer.writeShortLE(height);
             }
 
-            for (int i = 0; i < dimensionData.getHeight() >> 4; i++) {
-                PalettedBlockStorage storage = chunk.getBiomeStorage(i);
-                storage.writeToStorage(buffer);
-            }
+            writeBiomePalettes(buffer, chunk, dimensionData.getHeight() >> 4);
 
             byte[] data = new byte[buffer.readableBytes()];
             buffer.readBytes(data);
@@ -45,7 +42,7 @@ public class Data3dSerializer {
         }
 
         int[] heightMap = new int[256];
-        PalettedBlockStorage[] biomes = new PalettedBlockStorage[dimensionData.getHeight() >> 4];
+        PalettedBlockStorage[] biomes;
 
         ByteBuf buffer = ByteBufAllocator.DEFAULT.ioBuffer(data3d.length);
         try {
@@ -54,23 +51,43 @@ public class Data3dSerializer {
                 heightMap[i] = buffer.readUnsignedShortLE();
             }
 
-            for (int i = 0; i < biomes.length; i++) {
-                PalettedBlockStorage storage = readPalettedBiomes(buffer);
-                if (storage == null && i == 0) {
-                    throw new IllegalStateException("First biome palette can not point to previous!");
-                }
-
-                if (storage == null) {
-                    storage = biomes[i - 1].copy();
-                }
-                biomes[i] = storage;
-            }
+            biomes = readBiomePalettes(buffer, dimensionData.getHeight() >> 4);
         } finally {
             buffer.release();
         }
 
         builder.heightMap(heightMap);
         builder.biomes3d(biomes);
+    }
+
+    /**
+     * Writes the biome palettes from the lowest section up, the order {@link #readBiomePalettes} restores them in.
+     */
+    public static void writeBiomePalettes(ByteBuf buffer, LevelDBChunk chunk, int sectionCount) {
+        // getBiomeStorage takes the section Y, not the index of the palette
+        int sectionOffset = chunk.getSectionOffset();
+        for (int i = 0; i < sectionCount; i++) {
+            chunk.getBiomeStorage(i - sectionOffset).writeToStorage(buffer);
+        }
+    }
+
+    /**
+     * @return the biome palettes indexed from the lowest section up
+     */
+    public static PalettedBlockStorage[] readBiomePalettes(ByteBuf buffer, int sectionCount) {
+        PalettedBlockStorage[] biomes = new PalettedBlockStorage[sectionCount];
+        for (int i = 0; i < biomes.length; i++) {
+            PalettedBlockStorage storage = readPalettedBiomes(buffer);
+            if (storage == null && i == 0) {
+                throw new IllegalStateException("First biome palette can not point to previous!");
+            }
+
+            if (storage == null) {
+                storage = biomes[i - 1].copy();
+            }
+            biomes[i] = storage;
+        }
+        return biomes;
     }
 
     public static PalettedBlockStorage readPalettedBiomes(ByteBuf buffer) {
