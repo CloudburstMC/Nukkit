@@ -19,11 +19,19 @@ public class PlaySoundPacket extends DataPacket {
     /**
      * @since v2192
      */
-    private boolean bypassListenerRangeCheck;
+    public boolean bypassListenerRangeCheck;
     /**
      * @since v2192
      */
-    private Float playbackPositionSeconds;
+    public Float playbackPositionSeconds;
+    /**
+     * @since v2259
+     */
+    public Float startDelaySeconds;
+    /**
+     * @since v2259
+     */
+    public Long attachEntityId;
 
     @Override
     public byte pid() {
@@ -46,5 +54,7 @@ public class PlaySoundPacket extends DataPacket {
         this.putBoolean(this.bypassListenerRangeCheck);
         this.putOptionalNull(this.serverSoundHandle, BinaryStream::putLLong);
         this.putOptionalNull(this.playbackPositionSeconds, BinaryStream::putLFloat);
+        this.putOptionalNull(this.startDelaySeconds, BinaryStream::putLFloat);
+        this.putOptionalNull(this.attachEntityId, BinaryStream::putEntityRuntimeId);
     }
 }
