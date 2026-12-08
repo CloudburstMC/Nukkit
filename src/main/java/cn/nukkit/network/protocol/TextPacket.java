@@ -33,6 +33,7 @@ public class TextPacket extends DataPacket {
     public String xboxUserId = "";
     public String platformChatId = "";
     public String filteredMessage = "";
+    public boolean queue;
 
     @Override
     public void decode() {
@@ -59,6 +60,7 @@ public class TextPacket extends DataPacket {
                 for (int i = 0; i < this.parameters.length; i++) {
                     this.parameters[i] = this.getString();
                 }
+                this.queue = this.getBoolean();
                 break;
             default:
                 throw new IllegalArgumentException("Not oneOf<MessageOnly, AuthorAndMessage, MessageAndParams>");
@@ -114,6 +116,7 @@ public class TextPacket extends DataPacket {
                 for (String parameter : this.parameters) {
                     this.putString(parameter);
                 }
+                this.putBoolean(this.queue);
         }
 
         this.putString(this.xboxUserId);

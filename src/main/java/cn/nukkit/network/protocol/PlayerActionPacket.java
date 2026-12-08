@@ -41,6 +41,14 @@ public class PlayerActionPacket extends DataPacket {
     public static final int ACTION_CONTINUE_DESTROY_BLOCK = 27;
     public static final int ACTION_START_ITEM_USE_ON = 28;
     public static final int ACTION_STOP_ITEM_USE_ON = 29;
+    public static final int ACTION_HANDLED_TELEPORT = 30;
+    public static final int ACTION_MISSED_SWING = 31;
+    public static final int ACTION_START_CRAWLING = 32;
+    public static final int ACTION_STOP_CRAWLING = 33;
+    public static final int ACTION_START_FLYING = 34;
+    public static final int ACTION_STOP_FLYING = 35;
+    public static final int ACTION_START_USING_ITEM = 37;
+    public static final int ACTION_SWAP_OFFHAND = 38;
 
     public long entityId;
     public int action;

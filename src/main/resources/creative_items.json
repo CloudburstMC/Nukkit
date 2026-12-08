@@ -1107,16 +1107,6 @@
             "block_state_b64": "CgAAAwgAYmxvY2tfaWTvAwAACAQAbmFtZRwAbWluZWNyYWZ0OnBvbGlzaGVkX3R1ZmZfd2FsbAQJAG5hbWVfaGFzaJVZj6QYWXUrAwoAbmV0d29ya19pZLU7dooKBgBzdGF0ZXMIGQB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9lYXN0BABub25lCBoAd2FsbF9jb25uZWN0aW9uX3R5cGVfbm9ydGgEAG5vbmUIGgB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9zb3V0aAQAbm9uZQgZAHdhbGxfY29ubmVjdGlvbl90eXBlX3dlc3QEAG5vbmUBDQB3YWxsX3Bvc3RfYml0AAADBwB2ZXJzaW9uITwVAQA="
         },
         {
-            "id": "minecraft:mud_brick_wall",
-            "groupId": 1,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWTgAgAACAQAbmFtZRgAbWluZWNyYWZ0Om11ZF9icmlja193YWxsBAkAbmFtZV9oYXNov9b98ATpUSwDCgBuZXR3b3JrX2lkH/1WZQoGAHN0YXRlcwgZAHdhbGxfY29ubmVjdGlvbl90eXBlX2Vhc3QEAG5vbmUIGgB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9ub3J0aAQAbm9uZQgaAHdhbGxfY29ubmVjdGlvbl90eXBlX3NvdXRoBABub25lCBkAd2FsbF9jb25uZWN0aW9uX3R5cGVfd2VzdAQAbm9uZQENAHdhbGxfcG9zdF9iaXQAAAMHAHZlcnNpb24hPBUBAA=="
-        },
-        {
-            "id": "minecraft:resin_brick_wall",
-            "groupId": 1,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWT4BAAACAQAbmFtZRoAbWluZWNyYWZ0OnJlc2luX2JyaWNrX3dhbGwECQBuYW1lX2hhc2iUkvfZlSl8+gMKAG5ldHdvcmtfaWSYW394CgYAc3RhdGVzCBkAd2FsbF9jb25uZWN0aW9uX3R5cGVfZWFzdAQAbm9uZQgaAHdhbGxfY29ubmVjdGlvbl90eXBlX25vcnRoBABub25lCBoAd2FsbF9jb25uZWN0aW9uX3R5cGVfc291dGgEAG5vbmUIGQB3YWxsX2Nvbm5lY3Rpb25fdHlwZV93ZXN0BABub25lAQ0Ad2FsbF9wb3N0X2JpdAAAAwcAdmVyc2lvbiE8FQEA"
-        },
-        {
             "id": "minecraft:cinnabar_wall",
             "groupId": 1,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWRYBQAACAQAbmFtZRcAbWluZWNyYWZ0OmNpbm5hYmFyX3dhbGwECQBuYW1lX2hhc2ijKWo6B5rCFAMKAG5ldHdvcmtfaWQUsEgKCgYAc3RhdGVzCBkAd2FsbF9jb25uZWN0aW9uX3R5cGVfZWFzdAQAbm9uZQgaAHdhbGxfY29ubmVjdGlvbl90eXBlX25vcnRoBABub25lCBoAd2FsbF9jb25uZWN0aW9uX3R5cGVfc291dGgEAG5vbmUIGQB3YWxsX2Nvbm5lY3Rpb25fdHlwZV93ZXN0BABub25lAQ0Ad2FsbF9wb3N0X2JpdAAAAwcAdmVyc2lvbiE8FQEA"
@@ -1145,6 +1135,41 @@
             "id": "minecraft:sulfur_brick_wall",
             "groupId": 1,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWRRBQAACAQAbmFtZRsAbWluZWNyYWZ0OnN1bGZ1cl9icmlja193YWxsBAkAbmFtZV9oYXNoAFvM4qNqGsMDCgBuZXR3b3JrX2lklRZR/goGAHN0YXRlcwgZAHdhbGxfY29ubmVjdGlvbl90eXBlX2Vhc3QEAG5vbmUIGgB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9ub3J0aAQAbm9uZQgaAHdhbGxfY29ubmVjdGlvbl90eXBlX3NvdXRoBABub25lCBkAd2FsbF9jb25uZWN0aW9uX3R5cGVfd2VzdAQAbm9uZQENAHdhbGxfcG9zdF9iaXQAAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:calcite_wall",
+            "groupId": 1,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT0BQAACAQAbmFtZRYAbWluZWNyYWZ0OmNhbGNpdGVfd2FsbAQJAG5hbWVfaGFzaAABm9iAyJgvAwoAbmV0d29ya19pZLjGBzkKBgBzdGF0ZXMIGQB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9lYXN0BABub25lCBoAd2FsbF9jb25uZWN0aW9uX3R5cGVfbm9ydGgEAG5vbmUIGgB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9zb3V0aAQAbm9uZQgZAHdhbGxfY29ubmVjdGlvbl90eXBlX3dlc3QEAG5vbmUBDQB3YWxsX3Bvc3RfYml0AAADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:polished_calcite_wall",
+            "groupId": 1,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT5BQAACAQAbmFtZR8AbWluZWNyYWZ0OnBvbGlzaGVkX2NhbGNpdGVfd2FsbAQJAG5hbWVfaGFzaJvQ7iHHElY8AwoAbmV0d29ya19pZPR3I78KBgBzdGF0ZXMIGQB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9lYXN0BABub25lCBoAd2FsbF9jb25uZWN0aW9uX3R5cGVfbm9ydGgEAG5vbmUIGgB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9zb3V0aAQAbm9uZQgZAHdhbGxfY29ubmVjdGlvbl90eXBlX3dlc3QEAG5vbmUBDQB3YWxsX3Bvc3RfYml0AAADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:polished_calcite_brick_wall",
+            "groupId": 1,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT+BQAACAQAbmFtZSUAbWluZWNyYWZ0OnBvbGlzaGVkX2NhbGNpdGVfYnJpY2tfd2FsbAQJAG5hbWVfaGFzaKWj+2Dv8iGWAwoAbmV0d29ya19pZNDK7eAKBgBzdGF0ZXMIGQB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9lYXN0BABub25lCBoAd2FsbF9jb25uZWN0aW9uX3R5cGVfbm9ydGgEAG5vbmUIGgB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9zb3V0aAQAbm9uZQgZAHdhbGxfY29ubmVjdGlvbl90eXBlX3dlc3QEAG5vbmUBDQB3YWxsX3Bvc3RfYml0AAADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:mud_brick_wall",
+            "groupId": 1,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTgAgAACAQAbmFtZRgAbWluZWNyYWZ0Om11ZF9icmlja193YWxsBAkAbmFtZV9oYXNov9b98ATpUSwDCgBuZXR3b3JrX2lkH/1WZQoGAHN0YXRlcwgZAHdhbGxfY29ubmVjdGlvbl90eXBlX2Vhc3QEAG5vbmUIGgB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9ub3J0aAQAbm9uZQgaAHdhbGxfY29ubmVjdGlvbl90eXBlX3NvdXRoBABub25lCBkAd2FsbF9jb25uZWN0aW9uX3R5cGVfd2VzdAQAbm9uZQENAHdhbGxfcG9zdF9iaXQAAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:packed_ice_brick_wall",
+            "groupId": 1,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTqBQAACAQAbmFtZR8AbWluZWNyYWZ0OnBhY2tlZF9pY2VfYnJpY2tfd2FsbAQJAG5hbWVfaGFzaAWZyIPn+UQRAwoAbmV0d29ya19pZKIfFrkKBgBzdGF0ZXMIGQB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9lYXN0BABub25lCBoAd2FsbF9jb25uZWN0aW9uX3R5cGVfbm9ydGgEAG5vbmUIGgB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9zb3V0aAQAbm9uZQgZAHdhbGxfY29ubmVjdGlvbl90eXBlX3dlc3QEAG5vbmUBDQB3YWxsX3Bvc3RfYml0AAADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:snow_brick_wall",
+            "groupId": 1,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTwBQAACAQAbmFtZRkAbWluZWNyYWZ0OnNub3dfYnJpY2tfd2FsbAQJAG5hbWVfaGFzaCJgqlIMQlw7AwoAbmV0d29ya19pZOWwMbAKBgBzdGF0ZXMIGQB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9lYXN0BABub25lCBoAd2FsbF9jb25uZWN0aW9uX3R5cGVfbm9ydGgEAG5vbmUIGgB3YWxsX2Nvbm5lY3Rpb25fdHlwZV9zb3V0aAQAbm9uZQgZAHdhbGxfY29ubmVjdGlvbl90eXBlX3dlc3QEAG5vbmUBDQB3YWxsX3Bvc3RfYml0AAADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:resin_brick_wall",
+            "groupId": 1,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT4BAAACAQAbmFtZRoAbWluZWNyYWZ0OnJlc2luX2JyaWNrX3dhbGwECQBuYW1lX2hhc2iUkvfZlSl8+gMKAG5ldHdvcmtfaWSYW394CgYAc3RhdGVzCBkAd2FsbF9jb25uZWN0aW9uX3R5cGVfZWFzdAQAbm9uZQgaAHdhbGxfY29ubmVjdGlvbl90eXBlX25vcnRoBABub25lCBoAd2FsbF9jb25uZWN0aW9uX3R5cGVfc291dGgEAG5vbmUIGQB3YWxsX2Nvbm5lY3Rpb25fdHlwZV93ZXN0BABub25lAQ0Ad2FsbF9wb3N0X2JpdAAAAwcAdmVyc2lvbiE8FQEA"
         },
         {
             "id": "minecraft:oak_fence",
@@ -1527,9 +1552,69 @@
             "block_state_b64": "CgAAAwgAYmxvY2tfaWT0AwAACAQAbmFtZRsAbWluZWNyYWZ0OnR1ZmZfYnJpY2tfc3RhaXJzBAkAbmFtZV9oYXNoWJpkAurUfKwDCgBuZXR3b3JrX2lk6GGeCwoGAHN0YXRlcwgQAG1pbmVjcmFmdDpjb3JuZXIEAG5vbmUBDwB1cHNpZGVfZG93bl9iaXQAAxAAd2VpcmRvX2RpcmVjdGlvbgAAAAAAAwcAdmVyc2lvbiE8FQEA"
         },
         {
+            "id": "minecraft:cinnabar_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRXBQAACAQAbmFtZRkAbWluZWNyYWZ0OmNpbm5hYmFyX3N0YWlycwQJAG5hbWVfaGFzaHGrCoywQka2AwoAbmV0d29ya19pZBnR/pgKBgBzdGF0ZXMIEABtaW5lY3JhZnQ6Y29ybmVyBABub25lAQ8AdXBzaWRlX2Rvd25fYml0AAMQAHdlaXJkb19kaXJlY3Rpb24AAAAAAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:polished_cinnabar_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRcBQAACAQAbmFtZSIAbWluZWNyYWZ0OnBvbGlzaGVkX2Npbm5hYmFyX3N0YWlycwQJAG5hbWVfaGFzaND0HvpqAZ7oAwoAbmV0d29ya19pZM23qpoKBgBzdGF0ZXMIEABtaW5lY3JhZnQ6Y29ybmVyBABub25lAQ8AdXBzaWRlX2Rvd25fYml0AAMQAHdlaXJkb19kaXJlY3Rpb24AAAAAAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:cinnabar_brick_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRhBQAACAQAbmFtZR8AbWluZWNyYWZ0OmNpbm5hYmFyX2JyaWNrX3N0YWlycwQJAG5hbWVfaGFzaIsereBN2lenAwoAbmV0d29ya19pZOl95FsKBgBzdGF0ZXMIEABtaW5lY3JhZnQ6Y29ybmVyBABub25lAQ8AdXBzaWRlX2Rvd25fYml0AAMQAHdlaXJkb19kaXJlY3Rpb24AAAAAAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:sulfur_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRGBQAACAQAbmFtZRcAbWluZWNyYWZ0OnN1bGZ1cl9zdGFpcnMECQBuYW1lX2hhc2ikN406RCSoVwMKAG5ldHdvcmtfaWQgyv15CgYAc3RhdGVzCBAAbWluZWNyYWZ0OmNvcm5lcgQAbm9uZQEPAHVwc2lkZV9kb3duX2JpdAADEAB3ZWlyZG9fZGlyZWN0aW9uAAAAAAADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:polished_sulfur_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRLBQAACAQAbmFtZSAAbWluZWNyYWZ0OnBvbGlzaGVkX3N1bGZ1cl9zdGFpcnMECQBuYW1lX2hhc2jhxVySSzPSYAMKAG5ldHdvcmtfaWQs5bVKCgYAc3RhdGVzCBAAbWluZWNyYWZ0OmNvcm5lcgQAbm9uZQEPAHVwc2lkZV9kb3duX2JpdAADEAB3ZWlyZG9fZGlyZWN0aW9uAAAAAAADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:sulfur_brick_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRQBQAACAQAbmFtZR0AbWluZWNyYWZ0OnN1bGZ1cl9icmlja19zdGFpcnMECQBuYW1lX2hhc2jufPIxHxhGbAMKAG5ldHdvcmtfaWRk3tUDCgYAc3RhdGVzCBAAbWluZWNyYWZ0OmNvcm5lcgQAbm9uZQEPAHVwc2lkZV9kb3duX2JpdAADEAB3ZWlyZG9fZGlyZWN0aW9uAAAAAAADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:calcite_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTxBQAACAQAbmFtZRgAbWluZWNyYWZ0OmNhbGNpdGVfc3RhaXJzBAkAbmFtZV9oYXNo7hI9GRb6m90DCgBuZXR3b3JrX2lkFUUHlQoGAHN0YXRlcwgQAG1pbmVjcmFmdDpjb3JuZXIEAG5vbmUBDwB1cHNpZGVfZG93bl9iaXQAAxAAd2VpcmRvX2RpcmVjdGlvbgAAAAAAAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:polished_calcite_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT2BQAACAQAbmFtZSEAbWluZWNyYWZ0OnBvbGlzaGVkX2NhbGNpdGVfc3RhaXJzBAkAbmFtZV9oYXNo2ZT5d7VRsQYDCgBuZXR3b3JrX2lkgQrzNQoGAHN0YXRlcwgQAG1pbmVjcmFmdDpjb3JuZXIEAG5vbmUBDwB1cHNpZGVfZG93bl9iaXQAAxAAd2VpcmRvX2RpcmVjdGlvbgAAAAAAAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:polished_calcite_brick_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT7BQAACAQAbmFtZScAbWluZWNyYWZ0OnBvbGlzaGVkX2NhbGNpdGVfYnJpY2tfc3RhaXJzBAkAbmFtZV9oYXNoo4IyM3tXwNQDCgBuZXR3b3JrX2lkyVAqAAoGAHN0YXRlcwgQAG1pbmVjcmFmdDpjb3JuZXIEAG5vbmUBDwB1cHNpZGVfZG93bl9iaXQAAxAAd2VpcmRvX2RpcmVjdGlvbgAAAAAAAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
             "id": "minecraft:mud_brick_stairs",
             "groupId": 4,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWTfAgAACAQAbmFtZRoAbWluZWNyYWZ0Om11ZF9icmlja19zdGFpcnMECQBuYW1lX2hhc2gt3qxK1NWajAMKAG5ldHdvcmtfaWTGaRDVCgYAc3RhdGVzCBAAbWluZWNyYWZ0OmNvcm5lcgQAbm9uZQEPAHVwc2lkZV9kb3duX2JpdAADEAB3ZWlyZG9fZGlyZWN0aW9uAAAAAAADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:packed_ice_brick_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWToBQAACAQAbmFtZSEAbWluZWNyYWZ0OnBhY2tlZF9pY2VfYnJpY2tfc3RhaXJzBAkAbmFtZV9oYXNoA0aeUFO5N5ADCgBuZXR3b3JrX2lkJ1M9nQoGAHN0YXRlcwgQAG1pbmVjcmFmdDpjb3JuZXIEAG5vbmUBDwB1cHNpZGVfZG93bl9iaXQAAxAAd2VpcmRvX2RpcmVjdGlvbgAAAAAAAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:snow_brick_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTtBQAACAQAbmFtZRsAbWluZWNyYWZ0OnNub3dfYnJpY2tfc3RhaXJzBAkAbmFtZV9oYXNo+AlZ9c3DT34DCgBuZXR3b3JrX2lkQD6p/goGAHN0YXRlcwgQAG1pbmVjcmFmdDpjb3JuZXIEAG5vbmUBDwB1cHNpZGVfZG93bl9iaXQAAxAAd2VpcmRvX2RpcmVjdGlvbgAAAAAAAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:resin_brick_stairs",
+            "groupId": 4,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT3BAAACAQAbmFtZRwAbWluZWNyYWZ0OnJlc2luX2JyaWNrX3N0YWlycwQJAG5hbWVfaGFzaGJwsbVlApWmAwoAbmV0d29ya19pZK3h3DsKBgBzdGF0ZXMIEABtaW5lY3JhZnQ6Y29ybmVyBABub25lAQ8AdXBzaWRlX2Rvd25fYml0AAMQAHdlaXJkb19kaXJlY3Rpb24AAAAAAAMHAHZlcnNpb24hPBUBAA=="
         },
         {
             "id": "minecraft:cut_copper_stairs",
@@ -1570,41 +1655,6 @@
             "id": "minecraft:waxed_oxidized_cut_copper_stairs",
             "groupId": 4,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWS/AgAACAQAbmFtZSoAbWluZWNyYWZ0OndheGVkX294aWRpemVkX2N1dF9jb3BwZXJfc3RhaXJzBAkAbmFtZV9oYXNoaqGdkuhxVZUDCgBuZXR3b3JrX2lkW1W6qwoGAHN0YXRlcwgQAG1pbmVjcmFmdDpjb3JuZXIEAG5vbmUBDwB1cHNpZGVfZG93bl9iaXQAAxAAd2VpcmRvX2RpcmVjdGlvbgAAAAAAAwcAdmVyc2lvbiE8FQEA"
-        },
-        {
-            "id": "minecraft:resin_brick_stairs",
-            "groupId": 4,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWT3BAAACAQAbmFtZRwAbWluZWNyYWZ0OnJlc2luX2JyaWNrX3N0YWlycwQJAG5hbWVfaGFzaGJwsbVlApWmAwoAbmV0d29ya19pZK3h3DsKBgBzdGF0ZXMIEABtaW5lY3JhZnQ6Y29ybmVyBABub25lAQ8AdXBzaWRlX2Rvd25fYml0AAMQAHdlaXJkb19kaXJlY3Rpb24AAAAAAAMHAHZlcnNpb24hPBUBAA=="
-        },
-        {
-            "id": "minecraft:cinnabar_stairs",
-            "groupId": 4,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRXBQAACAQAbmFtZRkAbWluZWNyYWZ0OmNpbm5hYmFyX3N0YWlycwQJAG5hbWVfaGFzaHGrCoywQka2AwoAbmV0d29ya19pZBnR/pgKBgBzdGF0ZXMIEABtaW5lY3JhZnQ6Y29ybmVyBABub25lAQ8AdXBzaWRlX2Rvd25fYml0AAMQAHdlaXJkb19kaXJlY3Rpb24AAAAAAAMHAHZlcnNpb24hPBUBAA=="
-        },
-        {
-            "id": "minecraft:polished_cinnabar_stairs",
-            "groupId": 4,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRcBQAACAQAbmFtZSIAbWluZWNyYWZ0OnBvbGlzaGVkX2Npbm5hYmFyX3N0YWlycwQJAG5hbWVfaGFzaND0HvpqAZ7oAwoAbmV0d29ya19pZM23qpoKBgBzdGF0ZXMIEABtaW5lY3JhZnQ6Y29ybmVyBABub25lAQ8AdXBzaWRlX2Rvd25fYml0AAMQAHdlaXJkb19kaXJlY3Rpb24AAAAAAAMHAHZlcnNpb24hPBUBAA=="
-        },
-        {
-            "id": "minecraft:cinnabar_brick_stairs",
-            "groupId": 4,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRhBQAACAQAbmFtZR8AbWluZWNyYWZ0OmNpbm5hYmFyX2JyaWNrX3N0YWlycwQJAG5hbWVfaGFzaIsereBN2lenAwoAbmV0d29ya19pZOl95FsKBgBzdGF0ZXMIEABtaW5lY3JhZnQ6Y29ybmVyBABub25lAQ8AdXBzaWRlX2Rvd25fYml0AAMQAHdlaXJkb19kaXJlY3Rpb24AAAAAAAMHAHZlcnNpb24hPBUBAA=="
-        },
-        {
-            "id": "minecraft:sulfur_stairs",
-            "groupId": 4,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRGBQAACAQAbmFtZRcAbWluZWNyYWZ0OnN1bGZ1cl9zdGFpcnMECQBuYW1lX2hhc2ikN406RCSoVwMKAG5ldHdvcmtfaWQgyv15CgYAc3RhdGVzCBAAbWluZWNyYWZ0OmNvcm5lcgQAbm9uZQEPAHVwc2lkZV9kb3duX2JpdAADEAB3ZWlyZG9fZGlyZWN0aW9uAAAAAAADBwB2ZXJzaW9uITwVAQA="
-        },
-        {
-            "id": "minecraft:polished_sulfur_stairs",
-            "groupId": 4,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRLBQAACAQAbmFtZSAAbWluZWNyYWZ0OnBvbGlzaGVkX3N1bGZ1cl9zdGFpcnMECQBuYW1lX2hhc2jhxVySSzPSYAMKAG5ldHdvcmtfaWQs5bVKCgYAc3RhdGVzCBAAbWluZWNyYWZ0OmNvcm5lcgQAbm9uZQEPAHVwc2lkZV9kb3duX2JpdAADEAB3ZWlyZG9fZGlyZWN0aW9uAAAAAAADBwB2ZXJzaW9uITwVAQA="
-        },
-        {
-            "id": "minecraft:sulfur_brick_stairs",
-            "groupId": 4,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRQBQAACAQAbmFtZR0AbWluZWNyYWZ0OnN1bGZ1cl9icmlja19zdGFpcnMECQBuYW1lX2hhc2jufPIxHxhGbAMKAG5ldHdvcmtfaWRk3tUDCgYAc3RhdGVzCBAAbWluZWNyYWZ0OmNvcm5lcgQAbm9uZQEPAHVwc2lkZV9kb3duX2JpdAADEAB3ZWlyZG9fZGlyZWN0aW9uAAAAAAADBwB2ZXJzaW9uITwVAQA="
         },
         {
             "id": "minecraft:white_wool_stairs",
@@ -2192,7 +2242,7 @@
         {
             "id": "minecraft:scaffolding",
             "groupId": 10,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWSkAQAACAQAbmFtZRUAbWluZWNyYWZ0OnNjYWZmb2xkaW5nBAkAbmFtZV9oYXNoYrkevrqcljwDCgBuZXR3b3JrX2lkD13mlAoGAHN0YXRlcwMJAHN0YWJpbGl0eQAAAAABDwBzdGFiaWxpdHlfY2hlY2sAAAMHAHZlcnNpb24hPBUBAA=="
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWSkAQAACAQAbmFtZRUAbWluZWNyYWZ0OnNjYWZmb2xkaW5nBAkAbmFtZV9oYXNoYrkevrqcljwDCgBuZXR3b3JrX2lk0e7wGAoGAHN0YXRlcwEGAGJvdHRvbQADCQBzdGFiaWxpdHkAAAAAAQ8Ac3RhYmlsaXR5X2NoZWNrAAADBwB2ZXJzaW9uITwVAQA="
         },
         {
             "id": "minecraft:brick_block",
@@ -2460,9 +2510,69 @@
             "block_state_b64": "CgAAAwgAYmxvY2tfaWTyAwAACAQAbmFtZRkAbWluZWNyYWZ0OnR1ZmZfYnJpY2tfc2xhYgQJAG5hbWVfaGFzaLqPMjVCv5dIAwoAbmV0d29ya19pZOmeRhcKBgBzdGF0ZXMIFwBtaW5lY3JhZnQ6dmVydGljYWxfaGFsZgYAYm90dG9tAAMHAHZlcnNpb24hPBUBAA=="
         },
         {
+            "id": "minecraft:cinnabar_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRVBQAACAQAbmFtZRcAbWluZWNyYWZ0OmNpbm5hYmFyX3NsYWIECQBuYW1lX2hhc2g/ZvwoB+Wy9AMKAG5ldHdvcmtfaWTOgJKnCgYAc3RhdGVzCBcAbWluZWNyYWZ0OnZlcnRpY2FsX2hhbGYGAGJvdHRvbQADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:polished_cinnabar_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRaBQAACAQAbmFtZSAAbWluZWNyYWZ0OnBvbGlzaGVkX2Npbm5hYmFyX3NsYWIECQBuYW1lX2hhc2hSg3nZeH5/fwMKAG5ldHdvcmtfaWR6ChSJCgYAc3RhdGVzCBcAbWluZWNyYWZ0OnZlcnRpY2FsX2hhbGYGAGJvdHRvbQADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:cinnabar_brick_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRfBQAACAQAbmFtZR0AbWluZWNyYWZ0OmNpbm5hYmFyX2JyaWNrX3NsYWIECQBuYW1lX2hhc2jNYqnXq44gzAMKAG5ldHdvcmtfaWRyK5CaCgYAc3RhdGVzCBcAbWluZWNyYWZ0OnZlcnRpY2FsX2hhbGYGAGJvdHRvbQADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:sulfur_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWREBQAACAQAbmFtZRUAbWluZWNyYWZ0OnN1bGZ1cl9zbGFiBAkAbmFtZV9oYXNo5pvvV+ie3EcDCgBuZXR3b3JrX2lkcfhkWAoGAHN0YXRlcwgXAG1pbmVjcmFmdDp2ZXJ0aWNhbF9oYWxmBgBib3R0b20AAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:polished_sulfur_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRJBQAACAQAbmFtZR4AbWluZWNyYWZ0OnBvbGlzaGVkX3N1bGZ1cl9zbGFiBAkAbmFtZV9oYXNoz6lmVsWZddcDCgBuZXR3b3JrX2lkJUC7mAoGAHN0YXRlcwgXAG1pbmVjcmFmdDp2ZXJ0aWNhbF9oYWxmBgBib3R0b20AAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:sulfur_brick_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWROBQAACAQAbmFtZRsAbWluZWNyYWZ0OnN1bGZ1cl9icmlja19zbGFiBAkAbmFtZV9oYXNonE4y96MXquYDCgBuZXR3b3JrX2lk6cjxXAoGAHN0YXRlcwgXAG1pbmVjcmFmdDp2ZXJ0aWNhbF9oYWxmBgBib3R0b20AAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:calcite_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTyBQAACAQAbmFtZRYAbWluZWNyYWZ0OmNhbGNpdGVfc2xhYgQJAG5hbWVfaGFzaJz0AO2AdShTAwoAbmV0d29ya19pZFLckIoKBgBzdGF0ZXMIFwBtaW5lY3JhZnQ6dmVydGljYWxfaGFsZgYAYm90dG9tAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:polished_calcite_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT3BQAACAQAbmFtZR8AbWluZWNyYWZ0OnBvbGlzaGVkX2NhbGNpdGVfc2xhYgQJAG5hbWVfaGFzaOeomw/HbTcbAwoAbmV0d29ya19pZC5GLKAKBgBzdGF0ZXMIFwBtaW5lY3JhZnQ6dmVydGljYWxfaGFsZgYAYm90dG9tAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:polished_calcite_brick_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT8BQAACAQAbmFtZSUAbWluZWNyYWZ0OnBvbGlzaGVkX2NhbGNpdGVfYnJpY2tfc2xhYgQJAG5hbWVfaGFzaAX0eE/vVfh1AwoAbmV0d29ya19pZLodIU4KBgBzdGF0ZXMIFwBtaW5lY3JhZnQ6dmVydGljYWxfaGFsZgYAYm90dG9tAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
             "id": "minecraft:mud_brick_slab",
             "groupId": 11,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWTdAgAACAQAbmFtZRgAbWluZWNyYWZ0Om11ZF9icmlja19zbGFiBAkAbmFtZV9oYXNoq/tGBQWkv08DCgBuZXR3b3JrX2lkl4nnMwoGAHN0YXRlcwgXAG1pbmVjcmFmdDp2ZXJ0aWNhbF9oYWxmBgBib3R0b20AAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:packed_ice_brick_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTnBQAACAQAbmFtZR8AbWluZWNyYWZ0OnBhY2tlZF9pY2VfYnJpY2tfc2xhYgQJAG5hbWVfaGFzaGUOYW/nXLTtAwoAbmV0d29ya19pZDjpbjAKBgBzdGF0ZXMIFwBtaW5lY3JhZnQ6dmVydGljYWxfaGFsZgYAYm90dG9tAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:snow_brick_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTuBQAACAQAbmFtZRkAbWluZWNyYWZ0OnNub3dfYnJpY2tfc2xhYgQJAG5hbWVfaGFzaFoknGcMx49fAwoAbmV0d29ya19pZHm7cHcKBgBzdGF0ZXMIFwBtaW5lY3JhZnQ6dmVydGljYWxfaGFsZgYAYm90dG9tAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:resin_brick_slab",
+            "groupId": 11,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT1BAAACAQAbmFtZRoAbWluZWNyYWZ0OnJlc2luX2JyaWNrX3NsYWIECQBuYW1lX2hhc2hAGu/Hlaa12QMKAG5ldHdvcmtfaWSyDq8CCgYAc3RhdGVzCBcAbWluZWNyYWZ0OnZlcnRpY2FsX2hhbGYGAGJvdHRvbQADBwB2ZXJzaW9uITwVAQA="
         },
         {
             "id": "minecraft:cut_copper_slab",
@@ -2503,41 +2613,6 @@
             "id": "minecraft:waxed_oxidized_cut_copper_slab",
             "groupId": 11,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWTAAgAACAQAbmFtZSgAbWluZWNyYWZ0OndheGVkX294aWRpemVkX2N1dF9jb3BwZXJfc2xhYgQJAG5hbWVfaGFzaMjjTnLu1KcqAwoAbmV0d29ya19pZIxsnFYKBgBzdGF0ZXMIFwBtaW5lY3JhZnQ6dmVydGljYWxfaGFsZgYAYm90dG9tAAMHAHZlcnNpb24hPBUBAA=="
-        },
-        {
-            "id": "minecraft:resin_brick_slab",
-            "groupId": 11,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWT1BAAACAQAbmFtZRoAbWluZWNyYWZ0OnJlc2luX2JyaWNrX3NsYWIECQBuYW1lX2hhc2hAGu/Hlaa12QMKAG5ldHdvcmtfaWSyDq8CCgYAc3RhdGVzCBcAbWluZWNyYWZ0OnZlcnRpY2FsX2hhbGYGAGJvdHRvbQADBwB2ZXJzaW9uITwVAQA="
-        },
-        {
-            "id": "minecraft:cinnabar_slab",
-            "groupId": 11,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRVBQAACAQAbmFtZRcAbWluZWNyYWZ0OmNpbm5hYmFyX3NsYWIECQBuYW1lX2hhc2g/ZvwoB+Wy9AMKAG5ldHdvcmtfaWTOgJKnCgYAc3RhdGVzCBcAbWluZWNyYWZ0OnZlcnRpY2FsX2hhbGYGAGJvdHRvbQADBwB2ZXJzaW9uITwVAQA="
-        },
-        {
-            "id": "minecraft:polished_cinnabar_slab",
-            "groupId": 11,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRaBQAACAQAbmFtZSAAbWluZWNyYWZ0OnBvbGlzaGVkX2Npbm5hYmFyX3NsYWIECQBuYW1lX2hhc2hSg3nZeH5/fwMKAG5ldHdvcmtfaWR6ChSJCgYAc3RhdGVzCBcAbWluZWNyYWZ0OnZlcnRpY2FsX2hhbGYGAGJvdHRvbQADBwB2ZXJzaW9uITwVAQA="
-        },
-        {
-            "id": "minecraft:cinnabar_brick_slab",
-            "groupId": 11,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRfBQAACAQAbmFtZR0AbWluZWNyYWZ0OmNpbm5hYmFyX2JyaWNrX3NsYWIECQBuYW1lX2hhc2jNYqnXq44gzAMKAG5ldHdvcmtfaWRyK5CaCgYAc3RhdGVzCBcAbWluZWNyYWZ0OnZlcnRpY2FsX2hhbGYGAGJvdHRvbQADBwB2ZXJzaW9uITwVAQA="
-        },
-        {
-            "id": "minecraft:sulfur_slab",
-            "groupId": 11,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWREBQAACAQAbmFtZRUAbWluZWNyYWZ0OnN1bGZ1cl9zbGFiBAkAbmFtZV9oYXNo5pvvV+ie3EcDCgBuZXR3b3JrX2lkcfhkWAoGAHN0YXRlcwgXAG1pbmVjcmFmdDp2ZXJ0aWNhbF9oYWxmBgBib3R0b20AAwcAdmVyc2lvbiE8FQEA"
-        },
-        {
-            "id": "minecraft:polished_sulfur_slab",
-            "groupId": 11,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRJBQAACAQAbmFtZR4AbWluZWNyYWZ0OnBvbGlzaGVkX3N1bGZ1cl9zbGFiBAkAbmFtZV9oYXNoz6lmVsWZddcDCgBuZXR3b3JrX2lkJUC7mAoGAHN0YXRlcwgXAG1pbmVjcmFmdDp2ZXJ0aWNhbF9oYWxmBgBib3R0b20AAwcAdmVyc2lvbiE8FQEA"
-        },
-        {
-            "id": "minecraft:sulfur_brick_slab",
-            "groupId": 11,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWROBQAACAQAbmFtZRsAbWluZWNyYWZ0OnN1bGZ1cl9icmlja19zbGFiBAkAbmFtZV9oYXNonE4y96MXquYDCgBuZXR3b3JrX2lk6cjxXAoGAHN0YXRlcwgXAG1pbmVjcmFmdDp2ZXJ0aWNhbF9oYWxmBgBib3R0b20AAwcAdmVyc2lvbiE8FQEA"
         },
         {
             "id": "minecraft:white_wool_slab",
@@ -2808,6 +2883,16 @@
             "id": "minecraft:chiseled_sulfur",
             "groupId": 12,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWRSBQAACAQAbmFtZRkAbWluZWNyYWZ0OmNoaXNlbGVkX3N1bGZ1cgQJAG5hbWVfaGFzaENEqCw0rGF/AwoAbmV0d29ya19pZNeXpXkKBgBzdGF0ZXMAAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:polished_calcite_bricks",
+            "groupId": 12,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT/BQAACAQAbmFtZSEAbWluZWNyYWZ0OnBvbGlzaGVkX2NhbGNpdGVfYnJpY2tzBAkAbmFtZV9oYXNotdE2Z2DKC9wDCgBuZXR3b3JrX2lkPawDEgoGAHN0YXRlcwADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:calcite_pillar",
+            "groupId": 12,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT1BQAACAQAbmFtZRgAbWluZWNyYWZ0OmNhbGNpdGVfcGlsbGFyBAkAbmFtZV9oYXNoKJV1rbNbr/sDCgBuZXR3b3JrX2lk5iPi1woGAHN0YXRlcwgLAHBpbGxhcl9heGlzAQB5AAMHAHZlcnNpb24hPBUBAA=="
         },
         {
             "id": "minecraft:cobblestone",
@@ -3730,6 +3815,21 @@
             "block_state_b64": "CgAAAwgAYmxvY2tfaWTaAgAACAQAbmFtZRQAbWluZWNyYWZ0Om11ZF9icmlja3MECQBuYW1lX2hhc2iDL/SVl/PewQMKAG5ldHdvcmtfaWSkBjaDCgYAc3RhdGVzAAMHAHZlcnNpb24hPBUBAA=="
         },
         {
+            "id": "minecraft:packed_ice_bricks",
+            "groupId": 24,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWThBQAACAQAbmFtZRsAbWluZWNyYWZ0OnBhY2tlZF9pY2VfYnJpY2tzBAkAbmFtZV9oYXNo1cstSdb53vgDCgBuZXR3b3JrX2lk71woAgoGAHN0YXRlcwADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
+            "id": "minecraft:chiseled_packed_ice",
+            "groupId": 24,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTpBQAACAQAbmFtZR0AbWluZWNyYWZ0OmNoaXNlbGVkX3BhY2tlZF9pY2UECQBuYW1lX2hhc2jEfJX1QeX7GwMKAG5ldHdvcmtfaWRU/XGBCgYAc3RhdGVzAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:snow_bricks",
+            "groupId": 24,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTsBQAACAQAbmFtZRUAbWluZWNyYWZ0OnNub3dfYnJpY2tzBAkAbmFtZV9oYXNoXm8JDJqm1hkDCgBuZXR3b3JrX2lkUva+LAoGAHN0YXRlcwADBwB2ZXJzaW9uITwVAQA="
+        },
+        {
             "id": "minecraft:nether_wart_block",
             "groupId": 25,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWTWAAAACAQAbmFtZRsAbWluZWNyYWZ0Om5ldGhlcl93YXJ0X2Jsb2NrBAkAbmFtZV9oYXNo9XGS4GNnlV4DCgBuZXR3b3JrX2lkh3apIgoGAHN0YXRlcwADBwB2ZXJzaW9uITwVAQA="
@@ -4013,6 +4113,16 @@
             "id": "minecraft:polished_sulfur",
             "groupId": 27,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWRIBQAACAQAbmFtZRkAbWluZWNyYWZ0OnBvbGlzaGVkX3N1bGZ1cgQJAG5hbWVfaGFzaBw8CnPc8T0IAwoAbmV0d29ya19pZKTrH8gKBgBzdGF0ZXMAAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:calcite",
+            "groupId": 27,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWRFAgAACAQAbmFtZREAbWluZWNyYWZ0OmNhbGNpdGUECQBuYW1lX2hhc2ixKLu8ZIdzDQMKAG5ldHdvcmtfaWQlSbJDCgYAc3RhdGVzAAMHAHZlcnNpb24hPBUBAA=="
+        },
+        {
+            "id": "minecraft:polished_calcite",
+            "groupId": 27,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWT6BQAACAQAbmFtZRoAbWluZWNyYWZ0OnBvbGlzaGVkX2NhbGNpdGUECQBuYW1lX2hhc2gEM5iIMgfBgQMKAG5ldHdvcmtfaWQJ6aJsCgYAc3RhdGVzAAMHAHZlcnNpb24hPBUBAA=="
         },
         {
             "id": "minecraft:gravel",
@@ -4936,6 +5046,19 @@
             "block_state_b64": "CgAAAwgAYmxvY2tfaWQKAQAACAQAbmFtZRIAbWluZWNyYWZ0OmJsdWVfaWNlBAkAbmFtZV9oYXNo+EKxYgFhKcgDCgBuZXR3b3JrX2lkxfsA8goGAHN0YXRlcwADBwB2ZXJzaW9uITwVAQA="
         },
         {
+            "id": "minecraft:brittle_ice",
+            "groupId": 41,
+            "block_state_b64": "CgAAAwgAYmxvY2tfaWTgBQAACAQAbmFtZRUAbWluZWNyYWZ0OmJyaXR0bGVfaWNlBAkAbmFtZV9oYXNoULGWff3o13EDCgBuZXR3b3JrX2lkgUCS4woGAHN0YXRlcwMDAGFnZQAAAAAAAwcAdmVyc2lvbiE8FQEA"
+        },
+        {
+            "id": "minecraft:icicle",
+            "groupId": 41
+        },
+        {
+            "id": "minecraft:ice_crystal",
+            "groupId": 41
+        },
+        {
             "id": "minecraft:snow_layer",
             "groupId": 41,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWROAAAACAQAbmFtZRQAbWluZWNyYWZ0OnNub3dfbGF5ZXIECQBuYW1lX2hhc2hXka6atMYUCQMKAG5ldHdvcmtfaWRCrIPcCgYAc3RhdGVzAQsAY292ZXJlZF9iaXQAAwYAaGVpZ2h0AAAAAAADBwB2ZXJzaW9uITwVAQA="
@@ -5059,11 +5182,6 @@
             "id": "minecraft:small_amethyst_bud",
             "groupId": 41,
             "block_state_b64": "CgAAAwgAYmxvY2tfaWRLAgAACAQAbmFtZRwAbWluZWNyYWZ0OnNtYWxsX2FtZXRoeXN0X2J1ZAQJAG5hbWVfaGFzaEnb4+q9PO4YAwoAbmV0d29ya19pZGWzxrQKBgBzdGF0ZXMIFABtaW5lY3JhZnQ6YmxvY2tfZmFjZQIAdXAAAwcAdmVyc2lvbiE8FQEA"
-        },
-        {
-            "id": "minecraft:calcite",
-            "groupId": 41,
-            "block_state_b64": "CgAAAwgAYmxvY2tfaWRFAgAACAQAbmFtZREAbWluZWNyYWZ0OmNhbGNpdGUECQBuYW1lX2hhc2ixKLu8ZIdzDQMKAG5ldHdvcmtfaWQlSbJDCgYAc3RhdGVzAAMHAHZlcnNpb24hPBUBAA=="
         },
         {
             "id": "minecraft:sulfur_spike",
@@ -5460,6 +5578,10 @@
         },
         {
             "id": "minecraft:drowned_spawn_egg",
+            "groupId": 47
+        },
+        {
+            "id": "minecraft:frostbite_spawn_egg",
             "groupId": 47
         },
         {
@@ -6284,6 +6406,16 @@
             "groupId": 63
         },
         {
+            "id": "minecraft:arrow",
+            "damage": 48,
+            "groupId": 63
+        },
+        {
+            "id": "minecraft:arrow",
+            "damage": 49,
+            "groupId": 63
+        },
+        {
             "id": "minecraft:shield",
             "groupId": 64
         },
@@ -6429,6 +6561,10 @@
         },
         {
             "id": "minecraft:snowball",
+            "groupId": 67
+        },
+        {
+            "id": "minecraft:ice_ball",
             "groupId": 67
         },
         {
@@ -6946,6 +7082,16 @@
             "groupId": 76
         },
         {
+            "id": "minecraft:potion",
+            "damage": 47,
+            "groupId": 76
+        },
+        {
+            "id": "minecraft:potion",
+            "damage": 48,
+            "groupId": 76
+        },
+        {
             "id": "minecraft:splash_potion",
             "groupId": 77
         },
@@ -7180,6 +7326,16 @@
             "groupId": 77
         },
         {
+            "id": "minecraft:splash_potion",
+            "damage": 47,
+            "groupId": 77
+        },
+        {
+            "id": "minecraft:splash_potion",
+            "damage": 48,
+            "groupId": 77
+        },
+        {
             "id": "minecraft:lingering_potion",
             "groupId": 78
         },
@@ -7411,6 +7567,16 @@
         {
             "id": "minecraft:lingering_potion",
             "damage": 46,
+            "groupId": 78
+        },
+        {
+            "id": "minecraft:lingering_potion",
+            "damage": 47,
+            "groupId": 78
+        },
+        {
+            "id": "minecraft:lingering_potion",
+            "damage": 48,
             "groupId": 78
         },
         {
@@ -8217,6 +8383,10 @@
         },
         {
             "id": "minecraft:music_disc_bounce",
+            "groupId": 98
+        },
+        {
+            "id": "minecraft:music_disc_flurry",
             "groupId": 98
         },
         {

@@ -1,7 +1,6 @@
 package cn.nukkit.network.protocol;
 
 import cn.nukkit.utils.Utils;
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.GsonBuilder;
 import com.google.gson.TypeAdapter;
@@ -103,22 +102,6 @@ public class BiomeDefinitionListPacket extends DataPacket {
         public float scale;
         public Color mapWaterColor;
         public boolean rain;
-
-        @JsonCreator
-        public BiomeDefinitionData(float temperature, float downfall, float redSporeDensity,
-                                   float blueSporeDensity, float ashDensity, float whiteAshDensity, float depth,
-                                   float scale, Color mapWaterColor, boolean rain) {
-            this.temperature = temperature;
-            this.downfall = downfall;
-            this.redSporeDensity = redSporeDensity;
-            this.blueSporeDensity = blueSporeDensity;
-            this.ashDensity = ashDensity;
-            this.whiteAshDensity = whiteAshDensity;
-            this.depth = depth;
-            this.scale = scale;
-            this.mapWaterColor = mapWaterColor;
-            this.rain = rain;
-        }
     }
 
     @SuppressWarnings({"NullableProblems", "SuspiciousMethodCalls"})
