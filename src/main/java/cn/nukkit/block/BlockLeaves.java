@@ -116,7 +116,7 @@ public class BlockLeaves extends BlockTransparentMeta {
     @Override
     public int onUpdate(int type) {
         if (type == Level.BLOCK_UPDATE_NORMAL && !isDecayProtected()) {
-            // checked a moment later, so that a tree being rebuilt or felled settles first
+            // delayed so that a tree being felled settles first
             this.getLevel().scheduleUpdate(this, ThreadLocalRandom.current().nextInt(20, 200));
             return Level.BLOCK_UPDATE_NORMAL;
         } else if (type == Level.BLOCK_UPDATE_SCHEDULED && !isDecayProtected() && !findLog()) {
@@ -132,12 +132,7 @@ public class BlockLeaves extends BlockTransparentMeta {
     }
 
     /**
-     * Whether this leaf must never decay: either flag counts.
-     * <p>
-     * Earlier versions had the persistent and update flags swapped, so leaves placed by hand on those servers are stored
-     * with only the update flag. Bedrock Edition stores them with the persistent flag. Stored data does not say which
-     * version wrote it, so both are kept: a few leftover leaves are better than a player's build disappearing.
-     * For the same reason decay is driven by scheduled updates and writes no flag.
+     * Either flag protects: older versions saved hand placed leaves with the update flag.
      */
     private boolean isDecayProtected() {
         return isPersistent() || isCheckDecay();
