@@ -104,6 +104,10 @@ public class CraftingManager {
                                     if ("item_tag".equals(type)) {
                                         if ("crafting_table".equals(smeltingBlock)) {
                                             buildShapelessRecipeItemTagOverrides(itemMapping, input, outputItem, (String) ingredient.get("itemTag"), null, null);
+                                        } else if ("furnace".equals(smeltingBlock)) {
+                                            buildFurnaceRecipeItemTagOverrides(itemMapping, input, outputItem, (String) ingredient.get("itemTag"), null, null);
+                                        } else if (Nukkit.DEBUG > 1) {
+                                            MainLogger.getLogger().debug("Item tag overrides unsupported: " + recipe);
                                         }
                                     } else if (Nukkit.DEBUG > 1) {
                                         MainLogger.getLogger().debug("Unknown shapeless ingredient type: " + recipe);
@@ -128,7 +132,9 @@ public class CraftingManager {
                                 sorted.add(inputItem);
                             }
 
-                            sorted.sort(recipeComparator);
+                            if (sorted.size() > 1) {
+                                sorted.sort(recipeComparator);
+                            }
 
                             int priority = (int) recipe.getOrDefault("priority", 0);
                             switch (smeltingBlock) {
@@ -485,6 +491,74 @@ public class CraftingManager {
             }
         }
     }
+
+    @SuppressWarnings("unchecked")
+    private void buildFurnaceRecipeItemTagOverrides(RuntimeItemMapping itemMapping, List<Map> input, Item outputItem, String toReplaceTag, String replaceOtherTagKey, String replaceOtherTagValue) {
+        Set<String> tags = MaterialTags.getVanillaDefinitions(toReplaceTag);
+        if (tags == null) {
+            if (Nukkit.DEBUG > 2) {
+                MainLogger.getLogger().debug("Unknown item tag: " + toReplaceTag);
+            }
+            return;
+        }
+
+        Map<String, Object> ingredient = input.get(0);
+        Item inputItem;
+
+        for (String material : tags) {
+            String type = (String) ingredient.get("type");
+
+            if (!"default".equals(type)) {
+                if ("item_tag".equals(type)) {
+                    String itemTag = (String) ingredient.get("itemTag");
+                    if (!itemTag.equals(toReplaceTag)) {
+                        if (itemTag.equals(replaceOtherTagKey)) {
+                            RuntimeItemMapping.LegacyEntry legacyEntry = itemMapping.fromIdentifier(replaceOtherTagValue);
+                            if (legacyEntry == null || legacyEntry.getLegacyId() == 0) {
+                                if (Nukkit.DEBUG > 2) {
+                                    MainLogger.getLogger().debug("Unknown multi item tag input: " + replaceOtherTagValue);
+                                }
+                                continue;
+                            }
+                            inputItem = Item.get(legacyEntry.getLegacyId(), legacyEntry.getDamage(), (Integer) ingredient.getOrDefault("count", 1));
+                        } else {
+                            buildFurnaceRecipeItemTagOverrides(itemMapping, input, outputItem, itemTag, toReplaceTag, material);
+                            continue;
+                        }
+                    } else {
+                        RuntimeItemMapping.LegacyEntry legacyEntry = itemMapping.fromIdentifier(material);
+                        if (legacyEntry == null || legacyEntry.getLegacyId() == 0) {
+                            if (Nukkit.DEBUG > 2) {
+                                MainLogger.getLogger().debug("Unknown item tag input: " + material);
+                            }
+                            continue;
+                        }
+                        inputItem = Item.get(legacyEntry.getLegacyId(), legacyEntry.getDamage(), (Integer) ingredient.getOrDefault("count", 1));
+                    }
+                } else {
+                    throw new RuntimeException("Unsupported type: " + type);
+                }
+            } else {
+                RuntimeItemMapping.LegacyEntry legacyEntry = itemMapping.fromRuntime((int) ingredient.get("itemId"));
+                if (legacyEntry == null || legacyEntry.getLegacyId() == 0) {
+                    if (Nukkit.DEBUG > 2) {
+                        MainLogger.getLogger().debug("Unknown shapeless input: " + input);
+                    }
+                    continue;
+                }
+                int aux = (int) ingredient.getOrDefault("auxValue", 0);
+                if (aux == 32767) {
+                    aux = legacyEntry.isHasDamage() ? legacyEntry.getDamage() : -1;
+                } else if (aux == 0) {
+                    aux = legacyEntry.getDamage();
+                }
+                inputItem = Item.get(legacyEntry.getLegacyId(), aux, (Integer) ingredient.getOrDefault("count", 1));
+            }
+
+            this.registerRecipe(new FurnaceRecipe(null, outputItem, inputItem));
+        }
+    }
+
 
     @SuppressWarnings("unchecked")
     private void buildShapedRecipeItemTagOverrides(RuntimeItemMapping itemMapping, Map<String, Map<String, Object>> input, String[] shape, Item outputItem, String toReplaceTag, String replaceOtherTagKey, String replaceOtherTagValue) {

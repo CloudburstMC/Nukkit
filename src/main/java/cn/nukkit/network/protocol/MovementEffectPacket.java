@@ -9,7 +9,7 @@ public class MovementEffectPacket extends DataPacket {
 
     public long eid;
     public MovementEffectType effect;
-    public long duration;
+    public int duration;
     public long tick;
 
     @Override
@@ -31,7 +31,7 @@ public class MovementEffectPacket extends DataPacket {
         this.reset();
         this.putEntityRuntimeId(this.eid);
         this.putVarInt(this.effect.ordinal());
-        this.putUnsignedVarInt(this.duration);
+        this.putVarInt(this.duration);
         this.putUnsignedVarInt(this.tick);
     }
 

@@ -22,6 +22,7 @@ public class TransferPacket extends DataPacket {
         this.putLShort(port);
         this.putBoolean(false); // reloadWorld
         this.putBoolean(false); // has gatheringsConfig
+        this.putBoolean(false); // has TransferPlayerUIOptions
     }
 
     @Override

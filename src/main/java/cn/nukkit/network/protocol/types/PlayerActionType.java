@@ -55,18 +55,23 @@ public enum PlayerActionType {
     /**
      * @since v618
      */
-    STOP_FLYING;
+    STOP_FLYING,
+    /**
+     * @since v2259
+     */
+    RESERVED,
+    /**
+     * @since v2259
+     */
+    START_USING_ITEM,
+    /**
+     * @since v2259
+     */
+    SWAP_OFFHAND;
 
     private static final PlayerActionType[] VALUES = values();
 
     public static PlayerActionType from(int id) {
         return VALUES[id];
-    }
-
-    public static PlayerActionType fromOrNull(int id) {
-        if (id >= 0 && id < VALUES.length) {
-            return VALUES[id];
-        }
-        return null;
     }
 }
