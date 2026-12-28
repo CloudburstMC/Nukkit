@@ -35,7 +35,7 @@ public class ResourcePackStackPacket extends DataPacket {
         }
         this.putString(this.gameVersion);
         this.putExperiments(this.experiments);
-        this.putBoolean(false); // Has editor packs
+        this.putByte((byte) 0); // EditorPackType None
     }
 
     @Override

@@ -283,12 +283,14 @@ public class BlockCauldron extends BlockTransparentMeta {
                     item.setDamage(potion2arrow(cauldron.getPotionId()));
                     player.getInventory().setItemInHand(item);
                 } else if (item.getCount() > 1) {
+                    int count = Math.min(item.getCount(), 16);
+
                     Item newItem = item.clone();
-                    newItem.setCount(1);
+                    newItem.setCount(count);
                     newItem.setDamage(potion2arrow(cauldron.getPotionId()));
 
                     if (!player.isCreative()) {
-                        item.count--;
+                        item.count -= count;
                     }
 
                     if (player.getInventory().canAddItem(newItem)) {
