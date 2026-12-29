@@ -57,8 +57,9 @@ public class FormWindowModal extends FormWindow {
     }
 
     public void setResponse(String data) {
-        if (data.equals("null")) {
-            closed = true;
+        this.response = null;
+        this.closed = data.equals("null");
+        if (this.closed) {
             return;
         }
         if (data.equals("true")) response = new FormResponseModal(0, button1);
