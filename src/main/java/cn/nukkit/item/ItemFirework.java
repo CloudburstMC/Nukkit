@@ -109,7 +109,9 @@ public class ItemFirework extends Item {
             fds[i] = (byte) fades.get(i).getDyeData();
         }
 
-        ListTag<CompoundTag> explosions = this.getNamedTag().getCompound("Fireworks").getList("Explosions", CompoundTag.class);
+        CompoundTag root = this.hasCompoundTag() ? this.getNamedTag() : new CompoundTag();
+        CompoundTag fireworks = root.getCompound("Fireworks");
+        ListTag<CompoundTag> explosions = fireworks.getList("Explosions", CompoundTag.class);
         CompoundTag tag = new CompoundTag()
                 .putByteArray("FireworkColor", clrs)
                 .putByteArray("FireworkFade", fds)
@@ -117,11 +119,16 @@ public class ItemFirework extends Item {
                 .putBoolean("FireworkTrail", explosion.trail)
                 .putByte("FireworkType", explosion.type.ordinal());
 
-        explosions.add(tag);
+        fireworks.putList(explosions.add(tag));
+        this.setNamedTag(root.putCompound("Fireworks", fireworks));
     }
 
     public void clearExplosions() {
-        this.getNamedTag().getCompound("Fireworks").putList(new ListTag<CompoundTag>("Explosions"));
+        CompoundTag root = this.getNamedTag();
+        if (root != null && root.contains("Fireworks")) {
+            root.getCompound("Fireworks").putList(new ListTag<CompoundTag>("Explosions"));
+            this.setNamedTag(root);
+        }
     }
 
     private void spawnFirework(Level level, Vector3 pos) {
