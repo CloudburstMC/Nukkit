@@ -725,7 +725,7 @@ public class Level implements ChunkManager, Metadatable, GeneratorTaskFactory {
             this.loaderCounter.put(hash, this.loaderCounter.get(hash) + 1);
         }
 
-        this.cancelUnloadChunkRequest(hash);
+        this.cancelUnloadChunkRequest(index);
 
         if (autoLoad) {
             this.loadChunk(chunkX, chunkZ);
