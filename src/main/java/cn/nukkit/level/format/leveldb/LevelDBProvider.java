@@ -268,11 +268,12 @@ public class LevelDBProvider implements LevelProvider {
     }
 
     private synchronized BaseFullChunk readOrCreateChunk(int chunkX, int chunkZ, boolean create) {
-        BaseFullChunk chunk = null;
+        BaseFullChunk chunk;
         try {
             chunk = this.readChunk(chunkX, chunkZ);
         } catch (Exception ex) {
             Server.getInstance().getLogger().error("Failed to read chunk " + chunkX + ", " + chunkZ, ex);
+            return null;
         }
 
         if (chunk == null && create) {

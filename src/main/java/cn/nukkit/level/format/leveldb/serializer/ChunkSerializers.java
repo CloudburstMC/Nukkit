@@ -37,12 +37,13 @@ public class ChunkSerializers {
         SERIALIZERS.put(40, ChunkSerializerV3.INSTANCE); // v1_18_30
     }*/
 
-    private static ChunkSerializer getChunkSerializer(int version) {
+    static ChunkSerializer getChunkSerializer(int version) {
         if (version < 3) {
             throw new IllegalArgumentException("Invalid chunk serializer version " + version + "! Serializers down to 1.0.0 (version 3) are supported");
         }
-        if (version > 40) {
-            throw new IllegalArgumentException("Invalid chunk serializer version " + version + "! Serializers up to 1.21.30 (version 40) are supported");
+        // Version 41 keeps the sub-chunk layout of version 40, checked with a world saved by Bedrock 1.21.60
+        if (version > 41) {
+            throw new IllegalArgumentException("Invalid chunk serializer version " + version + "! Versions up to 41 are supported");
         }
         return ChunkSerializerV3.INSTANCE;
     }
