@@ -265,12 +265,13 @@ public class Potion implements Cloneable {
             case TURTLE_MASTER:
             case TURTLE_MASTER_II:
             case TURTLE_MASTER_LONG:
+                int duration = potions[potionType].getDuration();
                 Effect slowness = Effect.getEffect(Effect.SLOWNESS);
                 slowness.setAmplifier(potionType == TURTLE_MASTER_II ? 5 : 3);
-                slowness.setDuration(potionType == TURTLE_MASTER_II ? 400 : 800);
+                slowness.setDuration(duration);
                 Effect resistance = Effect.getEffect(Effect.RESISTANCE);
                 resistance.setAmplifier(potionType == TURTLE_MASTER_II ? 3 : 2);
-                resistance.setDuration(potionType == TURTLE_MASTER_II ? 400 : 800);
+                resistance.setDuration(duration);
                 return new Effect[]{slowness, resistance};
         }
 
