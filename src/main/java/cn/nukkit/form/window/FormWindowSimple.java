@@ -76,8 +76,9 @@ public class FormWindowSimple extends FormWindow {
     }
 
     public void setResponse(String data) {
-        if (data.equals("null")) {
-            this.closed = true;
+        this.response = null;
+        this.closed = data.equals("null");
+        if (this.closed) {
             return;
         }
         int buttonID;
