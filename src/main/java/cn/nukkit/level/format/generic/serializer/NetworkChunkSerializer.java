@@ -5,6 +5,7 @@ import cn.nukkit.blockentity.BlockEntitySpawnable;
 import cn.nukkit.level.DimensionData;
 import cn.nukkit.level.Level;
 import cn.nukkit.level.biome.Biome;
+import cn.nukkit.level.format.Chunk;
 import cn.nukkit.level.format.ChunkSection;
 import cn.nukkit.level.format.generic.BaseChunk;
 import cn.nukkit.level.format.generic.BaseFullChunk;
@@ -102,7 +103,7 @@ public class NetworkChunkSerializer {
         }
     }
 
-    private static byte[] serialize3DBiomes(BaseFullChunk chunk, int sections) {
+    static byte[] serialize3DBiomes(BaseFullChunk chunk, int sections) {
         if (!chunk.has3dBiomes()) { // Convert 2D biomes to 3D
             PalettedBlockStorage palette = PalettedBlockStorage.createWithDefaultState(Biome.getBiomeIdOrCorrect(chunk.getBiomeId(0, 0)));
             for (int x = 0; x < 16; x++) {
@@ -126,8 +127,10 @@ public class NetworkChunkSerializer {
         }
 
         BinaryStream stream = ThreadCache.binaryStream.get().reset();
+        // getBiomeStorage takes the section Y, the client expects the palettes from the lowest section up
+        int sectionOffset = chunk instanceof Chunk ? ((Chunk) chunk).getSectionOffset() : 0;
         for (int i = 0; i < sections; i++) {
-            PalettedBlockStorage storage = chunk.getBiomeStorage(i);
+            PalettedBlockStorage storage = chunk.getBiomeStorage(i - sectionOffset);
             storage.writeTo(stream, Biome::getBiomeIdOrCorrect);
 
         }
