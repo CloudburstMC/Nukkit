@@ -50,7 +50,7 @@ public class NukkitRandom {
     }
 
     public float nextSignedFloat() {
-        return (float) this.nextInt() / 0x7fffffff;
+        return (float) this.nextSignedDouble();
     }
 
     public double nextSignedDouble() {
@@ -70,7 +70,16 @@ public class NukkitRandom {
     }
 
     public int nextRange(int start, int end) {
-        return start + (this.nextInt() % (end + 1 - start));
+        if (start > end) {
+            throw new IllegalArgumentException("Start must not exceed end");
+        }
+
+        long width = (long) end - start + 1;
+        long sample = this.nextInt();
+        if (width > (1L << 31)) {
+            sample = ((sample & 0xffffL) << 16) | (this.nextInt() & 0xffffL);
+        }
+        return (int) (start + sample % width);
     }
 
     public int nextBoundedInt(int bound) {

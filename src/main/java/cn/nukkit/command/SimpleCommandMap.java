@@ -205,6 +205,7 @@ public class SimpleCommandMap implements CommandMap {
         StringBuilder sb = new StringBuilder(cmdLine);
         ArrayList<String> args = new ArrayList<>();
         boolean notQuoted = true;
+        boolean hasQuotedPart = false;
         int start = 0;
 
         for (int i = 0; i < sb.length(); i++) {
@@ -215,19 +216,21 @@ public class SimpleCommandMap implements CommandMap {
 
             if (sb.charAt(i) == ' ' && notQuoted) {
                 String arg = sb.substring(start, i);
-                if (!arg.isEmpty()) {
+                if (!arg.isEmpty() || hasQuotedPart) {
                     args.add(arg);
                 }
                 start = i + 1;
+                hasQuotedPart = false;
             } else if (sb.charAt(i) == '"') {
                 sb.deleteCharAt(i);
                 --i;
+                hasQuotedPart |= !notQuoted;
                 notQuoted = !notQuoted;
             }
         }
 
         String arg = sb.substring(start);
-        if (!arg.isEmpty()) {
+        if (!arg.isEmpty() || hasQuotedPart) {
             args.add(arg);
         }
         return args;

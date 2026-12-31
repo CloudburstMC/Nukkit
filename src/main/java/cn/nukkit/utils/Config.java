@@ -5,11 +5,13 @@ import cn.nukkit.Server;
 import cn.nukkit.scheduler.FileWriteTask;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.Constructor;
+import org.yaml.snakeyaml.error.YAMLException;
 import org.yaml.snakeyaml.representer.Representer;
 import org.yaml.snakeyaml.resolver.Resolver;
 
@@ -158,9 +160,24 @@ public class Config {
         this.correct = true;
         this.type = type;
         this.file = new File(file);
+        if (this.type == Config.DETECT) {
+            String name = this.file.getName();
+            int extensionStart = name.lastIndexOf('.');
+            String extension = extensionStart > 0 ? name.substring(extensionStart + 1) : "";
+            Integer detectedType = format.get(extension);
+            if (detectedType == null) {
+                this.correct = false;
+                return false;
+            }
+            this.type = detectedType;
+        }
+
         if (!this.file.exists()) {
             try {
-                this.file.getParentFile().mkdirs();
+                File parent = this.file.getParentFile();
+                if (parent != null) {
+                    parent.mkdirs();
+                }
                 this.file.createNewFile();
             } catch (IOException e) {
                 MainLogger.getLogger().error("Could not create Config " + this.file.toString(), e);
@@ -168,31 +185,21 @@ public class Config {
             this.config = defaultMap;
             this.save();
         } else {
-            if (this.type == Config.DETECT) {
-                String extension = "";
-                if (this.file.getName().lastIndexOf('.') != -1 && this.file.getName().lastIndexOf('.') != 0) {
-                    extension = this.file.getName().substring(this.file.getName().lastIndexOf('.') + 1);
-                }
-                if (format.containsKey(extension)) {
-                    this.type = format.get(extension);
-                } else {
-                    this.correct = false;
-                }
-            }
-            if (this.correct) {
-                String content = "";
-                try {
-                    content = Utils.readFile(this.file);
-                } catch (IOException e) {
-                    Server.getInstance().getLogger().logException(e);
-                }
-                this.parseContent(content);
-                if (!this.correct) return false;
-                if (this.setDefault(defaultMap) > 0) {
-                    this.save();
-                }
-            } else {
+            String content;
+            try {
+                content = Utils.readFile(this.file);
+            } catch (IOException e) {
+                MainLogger.getLogger().error("Could not read Config " + this.file, e);
+                this.correct = false;
                 return false;
+            }
+            if (this.type == Config.PROPERTIES || this.type == Config.ENUM) {
+                this.config = new ConfigSection();
+            }
+            this.parseContent(content);
+            if (!this.correct) return false;
+            if (this.setDefault(defaultMap) > 0) {
+                this.save();
             }
         }
         return true;
@@ -211,7 +218,8 @@ public class Config {
             try {
                 content = Utils.readFile(inputStream);
             } catch (IOException e) {
-                Server.getInstance().getLogger().logException(e);
+                MainLogger.getLogger().error("Could not read Config from stream", e);
+                this.correct = false;
                 return false;
             }
             this.parseContent(content);
@@ -232,7 +240,8 @@ public class Config {
             try {
                 content = Utils.readFile(inputStream);
             } catch (IOException e) {
-                Server.getInstance().getLogger().logException(e);
+                MainLogger.getLogger().error("Could not read Config from stream", e);
+                this.correct = false;
                 return null;
             }
             this.parseContent(content);
@@ -328,7 +337,8 @@ public class Config {
                 try {
                     Utils.writeFile(this.file, content.toString());
                 } catch (IOException e) {
-                    Server.getInstance().getLogger().logException(e);
+                    MainLogger.getLogger().error("Could not save Config " + this.file, e);
+                    return false;
                 }
             }
             return true;
@@ -641,7 +651,12 @@ public class Config {
             case Config.JSON:
                 GsonBuilder builder = new GsonBuilder();
                 Gson gson = builder.create();
-                this.config = new ConfigSection(gson.fromJson(content, new LinkedHashMapTypeToken()));
+                try {
+                    this.config = new ConfigSection(gson.fromJson(content, new LinkedHashMapTypeToken()));
+                } catch (JsonSyntaxException e) {
+                    this.correct = false;
+                    MainLogger.getLogger().error("Could not parse JSON config", e);
+                }
                 break;
             case Config.YAML:
                 DumperOptions dumperOptions = new DumperOptions();
@@ -649,7 +664,12 @@ public class Config {
                 LoaderOptions loaderOptions = new LoaderOptions();
                 loaderOptions.setCodePointLimit(104857600); // Allow over 3mb config files
                 Yaml yaml = new Yaml(new Constructor(loaderOptions), new Representer(dumperOptions), dumperOptions, loaderOptions, new Resolver());
-                this.config = new ConfigSection(yaml.loadAs(content, LinkedHashMap.class));
+                try {
+                    this.config = new ConfigSection(yaml.loadAs(content, LinkedHashMap.class));
+                } catch (YAMLException e) {
+                    this.correct = false;
+                    MainLogger.getLogger().error("Could not parse YAML config", e);
+                }
                 break;
             // case Config.SERIALIZED
             case Config.ENUM:

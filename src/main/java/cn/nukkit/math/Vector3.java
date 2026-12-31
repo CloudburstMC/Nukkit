@@ -153,7 +153,7 @@ public class Vector3 implements Cloneable {
     }
 
     public Vector3 abs() {
-        return new Vector3((int) Math.abs(this.x), (int) Math.abs(this.y), (int) Math.abs(this.z));
+        return new Vector3(Math.abs(this.x), Math.abs(this.y), Math.abs(this.z));
     }
 
     public Vector3 getSide(BlockFace face) {

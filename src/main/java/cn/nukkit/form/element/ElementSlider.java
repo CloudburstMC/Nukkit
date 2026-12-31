@@ -17,19 +17,19 @@ public class ElementSlider extends Element {
     private String tooltip = null;
 
     public ElementSlider(String text, float min, float max) {
-        this(text, min, max, -1);
+        this(text, min, max, 1);
     }
 
     public ElementSlider(String text, float min, float max, int step) {
-        this(text, min, max, step, -1);
+        this(text, min, max, step, min);
     }
 
     public ElementSlider(String text, float min, float max, int step, float defaultValue) {
         this.text = text;
-        this.min = Math.max(min, 0f);
-        this.max = Math.max(max, this.min);
-        if (step != -1f && step > 0) this.step = step;
-        if (defaultValue != -1f) this.defaultValue = defaultValue;
+        this.min = min;
+        this.max = Math.max(max, min);
+        this.step = Math.max(step, 1);
+        this.defaultValue = Math.max(this.min, Math.min(this.max, defaultValue));
     }
 
     public String getText() {

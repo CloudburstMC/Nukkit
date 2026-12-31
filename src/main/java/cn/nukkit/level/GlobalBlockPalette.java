@@ -1,11 +1,13 @@
 package cn.nukkit.level;
 
 import cn.nukkit.block.Block;
+import cn.nukkit.block.BlockStairs;
 import cn.nukkit.block.BlockWall;
 import cn.nukkit.block.custom.properties.BlockProperties;
 import cn.nukkit.block.properties.VanillaProperties;
 import cn.nukkit.block.properties.WallConnectionType;
 import cn.nukkit.level.format.leveldb.LevelDBConstants;
+import cn.nukkit.level.format.leveldb.NukkitLegacyMapper;
 import cn.nukkit.nbt.tag.CompoundTag;
 import cn.nukkit.nbt.tag.ListTag;
 import cn.nukkit.network.protocol.ProtocolInfo;
@@ -26,6 +28,13 @@ public class GlobalBlockPalette {
     private static final BlockPalette currentBlockPalette = new BlockPalette(ProtocolInfo.CURRENT_PROTOCOL);
     @Getter
     private static final BlockPalette leveldbBlockPalette = new BlockPalette(LevelDBConstants.PALETTE_VERSION);
+
+    /**
+     * Stair corner states appended to the LevelDB palette, each entry is {runtimeId, runtimeId of the state
+     * without corner, corner ordinal}. The LevelDB mapping registers the matching vanilla states for them.
+     */
+    @Getter
+    private static final List<int[]> leveldbStairCornerStates = new ObjectArrayList<>();
     
     public static void init() {
         if (initialized) {
@@ -35,9 +44,10 @@ public class GlobalBlockPalette {
         log.debug("Loading block palette...");
 
         //noinspection unchecked
-        loadBlockStates((ListTag<CompoundTag>) Utils.loadTagResource("runtime_block_states.dat"), getCurrentBlockPalette());
+        loadBlockStates((ListTag<CompoundTag>) Utils.loadTagResource("runtime_block_states.dat"), getCurrentBlockPalette(), -1);
         //noinspection unchecked
-        loadBlockStates((ListTag<CompoundTag>) Utils.loadTagResource("runtime_block_states_" + LevelDBConstants.PALETTE_VERSION + ".dat"), getLeveldbBlockPalette());
+        loadBlockStates((ListTag<CompoundTag>) Utils.loadTagResource("runtime_block_states_" + LevelDBConstants.PALETTE_VERSION + ".dat"), getLeveldbBlockPalette(),
+                NukkitLegacyMapper.loadBlockPalette().size());
     }
 
     /**
@@ -82,7 +92,63 @@ public class GlobalBlockPalette {
         }
     }
 
-    private static void loadBlockStates(ListTag<CompoundTag> blockStates, BlockPalette blockPalette) {
+    /**
+     * The shipped palettes only contain the stair states with {@code minecraft:corner=none}.
+     * <p>
+     * In the network palette vanilla sorts the corner first, so every other corner value follows the 8 direction and
+     * upside-down states of the previous one. The LevelDB palette predates the corner state, the corner states get
+     * new runtime ids after the last vanilla state there, starting at {@code nextRuntimeId}.
+     *
+     * @param nextRuntimeId first free runtime id for appended states, or -1 to use the vanilla network layout
+     */
+    private static void registerStairCornerStates(BlockPalette blockPalette, int nextRuntimeId) {
+        BlockStairs.StairCorner[] corners = BlockStairs.StairCorner.values();
+        int stateCount = 8;
+
+        for (int id = 0; id < Block.MAX_BLOCK_ID; id++) {
+            if (!(Block.getPrototype(id, 0) instanceof BlockStairs)) {
+                continue;
+            }
+
+            int[] baseRuntimeIds = new int[stateCount];
+            boolean complete = true;
+            for (int data = 0; data < stateCount; data++) {
+                baseRuntimeIds[data] = blockPalette.getExactRuntimeId(id, data);
+                complete &= baseRuntimeIds[data] != -1;
+            }
+            if (!complete) {
+                continue;
+            }
+
+            if (nextRuntimeId == -1) {
+                boolean free = true;
+                for (int corner = 1; corner < corners.length && free; corner++) {
+                    for (int data = 0; data < stateCount && free; data++) {
+                        free = blockPalette.getLegacyFullId(baseRuntimeIds[data] + corner * stateCount) == -1;
+                    }
+                }
+                if (!free) {
+                    log.warn("[{}] Unexpected stair corner runtime id layout for block {}, corners will not be sent", blockPalette.getProtocol(), id);
+                    continue;
+                }
+            }
+
+            for (int corner = 1; corner < corners.length; corner++) {
+                for (int data = 0; data < stateCount; data++) {
+                    int meta = data | corner << BlockStairs.CORNER_SHIFT;
+                    if (nextRuntimeId == -1) {
+                        blockPalette.registerState(id, meta, baseRuntimeIds[data] + corner * stateCount, true);
+                    } else {
+                        int runtimeId = nextRuntimeId++;
+                        blockPalette.registerState(id, meta, runtimeId, true);
+                        leveldbStairCornerStates.add(new int[]{runtimeId, baseRuntimeIds[data], corner});
+                    }
+                }
+            }
+        }
+    }
+
+    private static void loadBlockStates(ListTag<CompoundTag> blockStates, BlockPalette blockPalette, int nextRuntimeId) {
         List<CompoundTag> stateOverloads = new ObjectArrayList<>();
         for (CompoundTag state : blockStates.getAll()) {
             if (!registerBlockState(blockPalette, state, false)) {
@@ -96,6 +162,7 @@ public class GlobalBlockPalette {
         }
 
         registerWallStates(blockPalette);
+        registerStairCornerStates(blockPalette, nextRuntimeId);
 
         blockPalette.lock(); // prevent adding new states
     }

@@ -52,8 +52,11 @@ docker build -t nukkit .
 Run once to generate the `nukkit-data` volume, default settings, and choose language,
 
 ```
-docker run -it -p 19132:19132/udp -v nukkit-data:/data nukkit
+docker run -it -p 19132:19132/tcp -p 19132:19132/udp -v nukkit-data:/data nukkit
 ```
+
+NetherNet uses TCP for signaling and UDP for WebRTC. The default port is 19132 for both.
+
 Docker Compose
 -------------
 
@@ -77,6 +80,9 @@ Dry run and print out rendered YAML:
 Install the chart:
 
 `helm install nukkit charts/nukkit`
+
+The Service exposes both TCP and UDP. Use a load balancer that supports both protocols
+on the same port for external clients.
 
 Or, with some different values:
 

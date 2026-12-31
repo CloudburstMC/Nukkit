@@ -14,8 +14,7 @@ public class NukkitMath {
 
     public static int ceilDouble(double n) {
         if (n <= Integer.MIN_VALUE || n >= Integer.MAX_VALUE) throw new IllegalArgumentException("double to int overflow: " + n);
-        int i = (int) (n + 1);
-        return n >= i ? i : i - 1;
+        return (int) Math.ceil(n);
     }
 
     public static int floorFloat(float n) {
@@ -24,8 +23,7 @@ public class NukkitMath {
     }
 
     public static int ceilFloat(float n) {
-        int i = (int) (n + 1);
-        return n >= i ? i : i - 1;
+        return (int) Math.ceil(n);
     }
 
     public static int randomRange(NukkitRandom random) {
@@ -37,7 +35,7 @@ public class NukkitMath {
     }
 
     public static int randomRange(NukkitRandom random, int start, int end) {
-        return start + (random.nextInt() % (end + 1 - start));
+        return random.nextRange(start, end);
     }
 
     public static double round(double d) {

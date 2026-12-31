@@ -397,6 +397,9 @@ public class Server {
         }
 
         this.config = new Config(this.dataPath + "nukkit.yml", Config.YAML);
+        if (!this.config.isCorrect()) {
+            throw new IllegalStateException("Could not load nukkit.yml");
+        }
 
         log.info("Loading server properties...");
 
@@ -2934,6 +2937,7 @@ public class Server {
             put("force-resources", false);
             put("force-resources-allow-client-packs", false);
             put("xbox-auth", true);
+            put("keep-existing-login", false);
             put("auto-save", true);
             put("force-language", false);
             put("enable-query", false);

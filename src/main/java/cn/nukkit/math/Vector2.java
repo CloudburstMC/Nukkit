@@ -63,7 +63,7 @@ public class Vector2 {
     }
 
     public Vector2 ceil() {
-        return new Vector2((int) (this.x + 1), (int) (this.y + 1));
+        return new Vector2(Math.ceil(this.x), Math.ceil(this.y));
     }
 
     public Vector2 floor() {

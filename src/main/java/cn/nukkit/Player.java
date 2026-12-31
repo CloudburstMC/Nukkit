@@ -2119,7 +2119,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
         else this.speed.setComponents(from.x - to.x, from.y - to.y, from.z - to.z);
 
         if (this.riding == null && this.inventory != null) {
-            if (this.isFoodEnabled() && this.getServer().getDifficulty() > 0) {
+            if (!this.isCreative() && !this.isSpectator() && this.getServer().getDifficulty() > 0) {
                 if (distanceSquared >= 0.05) {
                     double jump = 0;
                     double swimming = this.isInsideOfWater() ? 0.01 * distanceSquared : 0;
@@ -2676,6 +2676,10 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
         for (Player p : new ArrayList<>(this.server.playerList.values())) {
             if (p != this && p.username != null) {
                 if (p.username.equalsIgnoreCase(this.username) || this.getUniqueId().equals(p.getUniqueId())) {
+                    if (p.isOnline() && this.server.getPropertyBoolean("keep-existing-login", false)) {
+                        this.close("", "disconnectionScreen.loggedinOtherLocation");
+                        return;
+                    }
                     p.close("", "disconnectionScreen.loggedinOtherLocation");
                     break;
                 }
@@ -5241,7 +5245,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
             pk.message = this.server.getLanguage().translateString(message, parameters);
         } else {
             pk.type = TextPacket.TYPE_TRANSLATION;
-            pk.message = this.server.getLanguage().translateString(message, parameters, "nukkit.");
+            pk.message = this.server.getLanguage().translateClientMessage(message, parameters);
             for (int i = 0; i < parameters.length; i++) {
                 parameters[i] = this.server.getLanguage().translateString(parameters[i], parameters, "nukkit.");
             }
@@ -6795,6 +6799,13 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
      */
     public void setFoodEnabled(boolean foodEnabled) {
         this.foodEnabled = foodEnabled;
+        this.queueDisabledFoodResync();
+    }
+
+    void queueDisabledFoodResync() {
+        if (!this.foodEnabled && !this.isCreative() && !this.isSpectator() && this.foodData != null) {
+            this.needSendFoodLevel = true;
+        }
     }
 
     /**

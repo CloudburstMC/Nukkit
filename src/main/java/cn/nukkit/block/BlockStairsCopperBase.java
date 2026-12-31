@@ -4,6 +4,7 @@ import cn.nukkit.Player;
 import cn.nukkit.block.properties.OxidizationLevel;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.ItemTool;
+import cn.nukkit.level.Level;
 
 public abstract class BlockStairsCopperBase extends BlockStairs implements Waxable, Oxidizable {
 
@@ -43,6 +44,9 @@ public abstract class BlockStairsCopperBase extends BlockStairs implements Waxab
 
     @Override
     public int onUpdate(int type) {
+        if (type == Level.BLOCK_UPDATE_NORMAL) {
+            return super.onUpdate(type);
+        }
         return Oxidizable.super.onUpdate(type);
     }
 

@@ -141,13 +141,14 @@ public class ConfigSection extends LinkedHashMap<String, Object> {
     }
 
     /**
-     * Get config section element defined by key
+     * Get the section at the given key, or an empty section if the key does not refer to a section.
      *
      * @param key key
      * @return config section element defined by key
      */
     public ConfigSection getSection(String key) {
-        return this.get(key, new ConfigSection());
+        Object value = this.get(key);
+        return value instanceof ConfigSection section ? section : new ConfigSection();
     }
 
     //@formatter:off
@@ -211,7 +212,8 @@ public class ConfigSection extends LinkedHashMap<String, Object> {
      * @return int value of config section element
      */
     public int getInt(String key, int defaultValue) {
-        return this.get(key, ((Number) defaultValue)).intValue();
+        Object value = this.get(key);
+        return value instanceof Number number ? number.intValue() : defaultValue;
     }
 
     /**
@@ -242,7 +244,8 @@ public class ConfigSection extends LinkedHashMap<String, Object> {
      * @return long value of config section element
      */
     public long getLong(String key, long defaultValue) {
-        return this.get(key, ((Number) defaultValue)).longValue();
+        Object value = this.get(key);
+        return value instanceof Number number ? number.longValue() : defaultValue;
     }
 
     /**
@@ -273,7 +276,8 @@ public class ConfigSection extends LinkedHashMap<String, Object> {
      * @return double value of config section element
      */
     public double getDouble(String key, double defaultValue) {
-        return this.get(key, ((Number) defaultValue)).doubleValue();
+        Object value = this.get(key);
+        return value instanceof Number number ? number.doubleValue() : defaultValue;
     }
 
     /**
@@ -335,7 +339,8 @@ public class ConfigSection extends LinkedHashMap<String, Object> {
      * @return boolean value of config section element
      */
     public boolean getBoolean(String key, boolean defaultValue) {
-        return this.get(key, defaultValue);
+        Object value = this.get(key);
+        return value instanceof Boolean flag ? flag : defaultValue;
     }
 
     /**
@@ -362,11 +367,12 @@ public class ConfigSection extends LinkedHashMap<String, Object> {
      * Get List value of config section element
      *
      * @param key         - key (inside) current section
-     * @param defaultList - default value that will returned if section element is not exists
+     * @param defaultList - default value returned if the key does not refer to a list
      * @return List value of config section element
      */
     public List getList(String key, List defaultList) {
-        return this.get(key, defaultList);
+        Object value = this.get(key);
+        return value instanceof List<?> list ? list : defaultList;
     }
 
     /**
@@ -699,13 +705,14 @@ public class ConfigSection extends LinkedHashMap<String, Object> {
      */
     public void remove(String key) {
         if (key == null || key.isEmpty()) return;
-        if (super.containsKey(key)) super.remove(key);
-        else if (this.containsKey(".")) {
-            String[] keys = key.split("\\.", 2);
-            if (super.get(keys[0]) instanceof ConfigSection) {
-                ConfigSection section = (ConfigSection) super.get(keys[0]);
-                section.remove(keys[1]);
-            }
+        if (super.containsKey(key)) {
+            super.remove(key);
+            return;
+        }
+
+        int separator = key.indexOf('.');
+        if (separator >= 0 && super.get(key.substring(0, separator)) instanceof ConfigSection section) {
+            section.remove(key.substring(separator + 1));
         }
     }
 

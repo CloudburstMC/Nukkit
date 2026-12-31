@@ -150,6 +150,19 @@ public class BaseLang {
         return this.translateString(str, new String[]{param}, onlyPrefix);
     }
 
+    public String translateClientMessage(String message, String[] parameters) {
+        return switch (message) {
+            case "commands.whitelist.list",
+                 "commands.whitelist.enabled",
+                 "commands.whitelist.disabled",
+                 "commands.whitelist.reloaded",
+                 "commands.whitelist.add.success",
+                 "commands.whitelist.remove.success" -> "commands.allowlist." + message.substring("commands.whitelist.".length());
+            case "commands.xp.success.levels.minus" -> "commands.xp.success.negative.levels";
+            default -> this.translateString(message, parameters, "nukkit.");
+        };
+    }
+
     public String translateString(String str, String[] params, String onlyPrefix) {
         String baseText = this.get(str);
         baseText = this.parseTranslation((baseText != null && (onlyPrefix == null || str.indexOf(onlyPrefix) == 0)) ? baseText : str, onlyPrefix);

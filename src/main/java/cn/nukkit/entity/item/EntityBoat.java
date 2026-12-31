@@ -44,6 +44,8 @@ public class EntityBoat extends EntityVehicle implements EntityControllable {
     public static final double SINKING_SPEED = 0.0005;
     public static final double SINKING_MAX_SPEED = 0.005;
 
+    private static final float PADDLE_ANIMATION_STEP = 0.4f;
+
     protected boolean sinking = true;
     public int woodID;
 
@@ -315,9 +317,14 @@ public class EntityBoat extends EntityVehicle implements EntityControllable {
 
     @Override
     public boolean dismountEntity(Entity entity, boolean sendLinks) {
+        boolean wasControlling = this.isControlling(entity);
         boolean r = super.dismountEntity(entity, sendLinks);
 
         if (r) {
+            if (wasControlling) {
+                this.onPaddle(AnimatePacket.Action.ROW_LEFT, 0);
+                this.onPaddle(AnimatePacket.Action.ROW_RIGHT, 0);
+            }
             updatePassengers();
             entity.setDataProperty(new ByteEntityData(DATA_RIDER_ROTATION_LOCKED, 0), true);
         }
@@ -475,6 +482,9 @@ public class EntityBoat extends EntityVehicle implements EntityControllable {
         double yaw = getYaw() - 90;
         setMotion(getMotion().add(Math.sin((-yaw * 0.017453292F)) * acceleration, 0, Math.cos((yaw * 0.017453292F)) * acceleration));
 
-        onPaddle(left ? AnimatePacket.Action.ROW_LEFT : AnimatePacket.Action.ROW_RIGHT, (float) (left ? -this.deltaRotation : this.deltaRotation));
+        float leftPaddleTime = up || right ? getDataPropertyFloat(DATA_PADDLE_TIME_LEFT) + PADDLE_ANIMATION_STEP : 0;
+        float rightPaddleTime = up || left ? getDataPropertyFloat(DATA_PADDLE_TIME_RIGHT) + PADDLE_ANIMATION_STEP : 0;
+        onPaddle(AnimatePacket.Action.ROW_LEFT, leftPaddleTime);
+        onPaddle(AnimatePacket.Action.ROW_RIGHT, rightPaddleTime);
     }
 }

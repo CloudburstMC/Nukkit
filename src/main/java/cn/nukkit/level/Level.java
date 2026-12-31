@@ -3324,13 +3324,12 @@ public class Level implements ChunkManager, Metadatable, GeneratorTaskFactory {
                     }
                 }
             }
-            this.provider.unloadChunk(x, z, safe);
+            return this.provider.unloadChunk(x, z, safe);
         } catch (Exception e) {
             MainLogger logger = this.server.getLogger();
             logger.error(this.server.getLanguage().translateString("nukkit.level.chunkUnloadError", e.toString()), e);
+            return false;
         }
-
-        return true;
     }
 
     public boolean isSpawnChunk(int X, int Z) {

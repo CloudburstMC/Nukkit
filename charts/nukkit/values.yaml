@@ -40,7 +40,9 @@ service:
   type: ClusterIP
   port: 19132
   loadBalancerIP: ""
-  nodePort: 39132
+  # Optional fixed UDP and TCP node ports for a NodePort service.
+  nodePort: null
+  tcpNodePort: null
 
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious
